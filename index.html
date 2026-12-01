@@ -56,12 +56,11 @@
   .apart { display: flex; align-items: center; gap: 16px; margin-top: 56px; margin-bottom: 0; color: var(--glow);
            font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
   .apart::before, .apart::after { content: ""; flex: 1; height: 1px; background: rgba(255, 207, 90, 0.35); }
-  /* A switch of view is a morph (the script's switchTo): each card on screen before and after
-     glides to its new place, the rest fade, the bar stays on top. Where the browser can't, the
-     list fades in. */
+  /* A switch of view (the script's switchTo) is a soft cross-fade and nothing more: the card
+     being read stays where it is and no card travels. Cards gliding to their new places were
+     tried and were jarring (the owner, 2026-11-30); don't bring them back. */
   .bar { view-transition-name: bar; }
-  ::view-transition-group(*) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.22s; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; animation-timing-function: ease; }
   .view.swap { animation: swap 0.3s ease-out; }
   @keyframes swap { from { opacity: 0; } to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .view.swap { animation: none; } }
@@ -193,7 +192,7 @@
     <h2>Neon</h2>
     <p class="sub">Every colour a tube a sign shop can bend, glowing on black. Three free faces, then a Pro of each with six readings of your choosing bent into its border: $2.99, once, through Garmin's store.</p>
     <ul class="three">
-      <li id="face-neon-sign" data-face="neon-sign" style="view-transition-name: f-neon-sign">
+      <li id="face-neon-sign" data-face="neon-sign">
         <a href="https://apps.garmin.com/apps/549071dd-005d-4d20-8505-b4926b390ae8">
           <picture>
             <source srcset="img/sign-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -204,7 +203,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-neon-edge" data-face="neon-edge" style="view-transition-name: f-neon-edge">
+      <li id="face-neon-edge" data-face="neon-edge">
         <a href="https://apps.garmin.com/apps/dc81e858-10b9-46a6-8a01-0c01572033f0">
           <picture>
             <source srcset="img/edge-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -215,7 +214,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-neon-noir" data-face="neon-noir" style="view-transition-name: f-neon-noir">
+      <li id="face-neon-noir" data-face="neon-noir">
         <a href="https://apps.garmin.com/apps/e463d238-7076-4949-9756-d3f59285d203">
           <picture>
             <source srcset="img/noir-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -231,7 +230,7 @@
       <h3>Neon Pro <span class="price">$2.99 each</span></h3>
       <p class="sub">The same faces with more on them, bought once through Garmin's store. Thank you to everyone who has.</p>
     <ul class="three">
-      <li id="face-neon-sign-pro" data-face="neon-sign-pro" style="view-transition-name: f-neon-sign-pro">
+      <li id="face-neon-sign-pro" data-face="neon-sign-pro">
         <a href="https://apps.garmin.com/apps/b770631d-419e-4815-87cf-fe3a25656fe4">
           <picture>
             <source srcset="img/signpro-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -242,7 +241,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-neon-edge-pro" data-face="neon-edge-pro" style="view-transition-name: f-neon-edge-pro">
+      <li id="face-neon-edge-pro" data-face="neon-edge-pro">
         <a href="https://apps.garmin.com/apps/53458f16-a5db-4ac1-bd62-847a1233d8a7">
           <picture>
             <source srcset="img/edgepro-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -253,7 +252,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-neon-noir-pro" data-face="neon-noir-pro" style="view-transition-name: f-neon-noir-pro">
+      <li id="face-neon-noir-pro" data-face="neon-noir-pro">
         <a href="https://apps.garmin.com/apps/2d9d5021-afc8-4066-b1f7-5d32e1b3f867">
           <picture>
             <source srcset="img/noirpro-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -272,7 +271,7 @@
     <h2>The whole face</h2>
     <p class="sub">The whole screen in numbers, every reading among them, coloured by what it is. Blocks, Wall and Lockup first; a week later Ticker, Shuttle and Orb, where whatever changed while you were away moves when you look.</p>
     <ul class="three">
-      <li id="face-blocks" data-face="blocks" style="view-transition-name: f-blocks">
+      <li id="face-blocks" data-face="blocks">
         <a href="https://apps.garmin.com/apps/48a46227-9510-4bc0-8c0c-e37f52a86181">
           <picture>
             <source srcset="img/blocks-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -283,7 +282,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-wall" data-face="wall" style="view-transition-name: f-wall">
+      <li id="face-wall" data-face="wall">
         <a href="https://apps.garmin.com/apps/d55670f3-8cf8-4ebf-9999-90a12664d0ce">
           <picture>
             <source srcset="img/wall-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -294,7 +293,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-lockup" data-face="lockup" style="view-transition-name: f-lockup">
+      <li id="face-lockup" data-face="lockup">
         <a href="https://apps.garmin.com/apps/0af0769d-af13-4187-9c5c-88439a84c033">
           <picture>
             <source srcset="img/lockup-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -305,7 +304,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-ticker" data-face="ticker" style="view-transition-name: f-ticker">
+      <li id="face-ticker" data-face="ticker">
         <a href="https://apps.garmin.com/apps/d14f2c95-1ad6-454e-9636-d297ec1781d6">
           <picture>
             <source srcset="img/ticker-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -316,7 +315,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-shuttle" data-face="shuttle" style="view-transition-name: f-shuttle">
+      <li id="face-shuttle" data-face="shuttle">
         <a href="https://apps.garmin.com/apps/94483fa6-207f-4439-b714-a4d1c7fa97c0">
           <picture>
             <source srcset="img/shuttle-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -327,7 +326,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-orb" data-face="orb" style="view-transition-name: f-orb">
+      <li id="face-orb" data-face="orb">
         <a href="https://apps.garmin.com/apps/7d97715c-2e87-4cb6-acc7-db551a73dcfc">
           <picture>
             <source srcset="img/orb-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -345,7 +344,7 @@
     <h2>The time is the picture</h2>
     <p class="sub">The digits are the drawing: glasses that fill to your readings, a coin struck with the time, a poster of enormous hours, a split-flap clock.</p>
     <ul>
-      <li id="face-vessel" data-face="vessel" style="view-transition-name: f-vessel">
+      <li id="face-vessel" data-face="vessel">
         <a href="https://apps.garmin.com/apps/744760ba-2ee2-4c0d-ada9-12a7e502f9b6">
           <picture>
             <source srcset="img/vessel-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -356,7 +355,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-inscription" data-face="inscription" style="view-transition-name: f-inscription">
+      <li id="face-inscription" data-face="inscription">
         <a href="https://apps.garmin.com/apps/491cc91a-09e1-4fd9-b7f5-8dcc6eff0614">
           <picture>
             <source srcset="img/inscription-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -367,7 +366,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-overlap" data-face="overlap" style="view-transition-name: f-overlap">
+      <li id="face-overlap" data-face="overlap">
         <a href="https://apps.garmin.com/apps/0b67fd07-dbf4-4bc6-974b-344c4d78593a">
           <picture>
             <source srcset="img/overlap-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -378,7 +377,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-clack" data-face="clack" style="view-transition-name: f-clack">
+      <li id="face-clack" data-face="clack">
         <a href="https://apps.garmin.com/apps/62844ea6-22aa-4bd7-9d01-4dfb8e048750">
           <picture>
             <source srcset="img/clack-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -396,7 +395,7 @@
     <h2>Sun and sky</h2>
     <p class="sub">Worked out on the watch from where you are: the day's light, the next twelve hours, the stars overhead and the Sun's path. Only Horizon's rain and calendar need the phone.</p>
     <ul class="three">
-      <li id="face-daylight" data-face="daylight" style="view-transition-name: f-daylight">
+      <li id="face-daylight" data-face="daylight">
         <a href="https://apps.garmin.com/apps/91c393da-910d-43e9-986f-8c2bbc84994c">
           <img src="img/daylight-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">Daylight</h3>
@@ -404,7 +403,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-horizon" data-face="horizon" style="view-transition-name: f-horizon">
+      <li id="face-horizon" data-face="horizon">
         <a href="https://apps.garmin.com/apps/c4305cc0-41b2-4604-9ab0-87e40858e8a4">
           <img src="img/horizon-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">Horizon</h3>
@@ -412,7 +411,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-night-sky" data-face="night-sky" style="view-transition-name: f-night-sky">
+      <li id="face-night-sky" data-face="night-sky">
         <a href="https://apps.garmin.com/apps/a9a5898b-4678-42e7-bb82-3ac7f378b438">
           <img src="img/nightsky-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">Night Sky</h3>
@@ -420,7 +419,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-sun-and-moon" data-face="sun-and-moon" style="view-transition-name: f-sun-and-moon">
+      <li id="face-sun-and-moon" data-face="sun-and-moon">
         <a href="https://apps.garmin.com/apps/58e942b4-a87e-475d-a9d4-1cf8ec00551c">
           <img src="img/sunmoon-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">Sun and Moon</h3>
@@ -428,7 +427,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-sun-compass" data-face="sun-compass" style="view-transition-name: f-sun-compass">
+      <li id="face-sun-compass" data-face="sun-compass">
         <a href="https://apps.garmin.com/apps/80bfaa63-896c-417b-be49-b961ed2b4af4">
           <img src="img/suncompass-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">Sun Compass</h3>
@@ -443,7 +442,7 @@
     <h2>Every day</h2>
     <p class="sub">Faces to wear all day: the time large, and the readings you look at most.</p>
     <ul class="three">
-      <li id="face-field" data-face="field" style="view-transition-name: f-field">
+      <li id="face-field" data-face="field">
         <a href="https://apps.garmin.com/apps/482f6139-7e6d-432c-b448-762fa167a467">
           <picture>
             <source srcset="img/field-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -454,7 +453,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-today" data-face="today" style="view-transition-name: f-today">
+      <li id="face-today" data-face="today">
         <a href="https://apps.garmin.com/apps/b954d6a3-123c-4d78-ac5b-f61db6fe90d9">
           <img src="img/today-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">Today</h3>
@@ -462,7 +461,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-strata" data-face="strata" style="view-transition-name: f-strata">
+      <li id="face-strata" data-face="strata">
         <a href="https://apps.garmin.com/apps/b19aa78e-870c-4bdd-8060-1d9b9e0e6279">
           <picture>
             <source srcset="img/strata-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -473,7 +472,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-rings" data-face="rings" style="view-transition-name: f-rings">
+      <li id="face-rings" data-face="rings">
         <a href="https://apps.garmin.com/apps/607da8f9-d15c-4116-982d-faa381de3d5f">
           <picture>
             <source srcset="img/rings-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -484,7 +483,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-readiness" data-face="readiness" style="view-transition-name: f-readiness">
+      <li id="face-readiness" data-face="readiness">
         <a href="https://apps.garmin.com/apps/78d01a69-12a3-46fa-b6ba-e79b440f833c">
           <img src="img/readiness-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">Readiness</h3>
@@ -499,7 +498,7 @@
     <h2>Made for one job</h2>
     <p class="sub">A glance, an app or a face that does one thing well: the battery, a count, a sauna, a stretch, the room's noise, the bees.</p>
     <ul>
-      <li id="face-battery-planner" data-face="battery-planner" style="view-transition-name: f-battery-planner">
+      <li id="face-battery-planner" data-face="battery-planner">
         <a href="https://apps.garmin.com/apps/2b0600c0-1bcd-41db-b00b-1181a7407c1d">
           <picture>
             <source srcset="img/battery-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -510,7 +509,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-chargelog" data-face="chargelog" style="view-transition-name: f-chargelog">
+      <li id="face-chargelog" data-face="chargelog">
         <a href="https://apps.garmin.com/apps/ad9b2bae-dcae-4f47-b92f-709d309ebe91">
           <img class="logo" src="img/chargelog-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">ChargeLog</h3>
@@ -518,7 +517,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-tally" data-face="tally" style="view-transition-name: f-tally">
+      <li id="face-tally" data-face="tally">
         <a href="https://apps.garmin.com/apps/f638472c-694c-42fd-8d16-d51708d7640d">
           <picture>
             <source srcset="img/tally-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -529,7 +528,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-sauna-and-steam" data-face="sauna-and-steam" style="view-transition-name: f-sauna-and-steam">
+      <li id="face-sauna-and-steam" data-face="sauna-and-steam">
         <a href="https://apps.garmin.com/apps/a5da0e99-f413-4173-8cb2-54e90a7ab815">
           <picture>
             <source srcset="img/sauna-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -540,7 +539,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-stretching-god" data-face="stretching-god" style="view-transition-name: f-stretching-god">
+      <li id="face-stretching-god" data-face="stretching-god">
         <a href="https://apps.garmin.com/apps/23ceaee4-4ad6-4107-85dd-09e0e8deada4">
           <picture>
             <source srcset="img/stretch-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -551,7 +550,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-sound-level" data-face="sound-level" style="view-transition-name: f-sound-level">
+      <li id="face-sound-level" data-face="sound-level">
         <a href="https://apps.garmin.com/apps/9c478432-859b-4d73-9e76-8193771fdd66">
           <img src="img/sound-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">Sound Level</h3>
@@ -559,7 +558,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li id="face-forage" data-face="forage" style="view-transition-name: f-forage">
+      <li id="face-forage" data-face="forage">
         <a href="https://apps.garmin.com/apps/65afb30e-8950-471a-bfda-65b926d8828f">
           <img src="img/forage-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">Forage</h3>
@@ -577,7 +576,7 @@
     <h2>Pro faces</h2>
     <p class="sub">Neon with your day on it: six readings you choose, in tube. $2.99 each, once.</p>
     <ul class="three">
-      <li data-face="neon-sign-pro" style="view-transition-name: f-neon-sign-pro">
+      <li data-face="neon-sign-pro">
         <a href="https://apps.garmin.com/apps/b770631d-419e-4815-87cf-fe3a25656fe4">
           <picture>
             <source srcset="img/signpro-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -588,7 +587,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="neon-edge-pro" style="view-transition-name: f-neon-edge-pro">
+      <li data-face="neon-edge-pro">
         <a href="https://apps.garmin.com/apps/53458f16-a5db-4ac1-bd62-847a1233d8a7">
           <picture>
             <source srcset="img/edgepro-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -599,7 +598,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="neon-noir-pro" style="view-transition-name: f-neon-noir-pro">
+      <li data-face="neon-noir-pro">
         <a href="https://apps.garmin.com/apps/2d9d5021-afc8-4066-b1f7-5d32e1b3f867">
           <picture>
             <source srcset="img/noirpro-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -616,7 +615,7 @@
     <h2>Watch faces</h2>
     <p class="sub">Free, with no ads and nothing collected.</p>
     <ul>
-      <li data-face="neon-sign" style="view-transition-name: f-neon-sign">
+      <li data-face="neon-sign">
         <a href="https://apps.garmin.com/apps/549071dd-005d-4d20-8505-b4926b390ae8">
           <picture>
             <source srcset="img/sign-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -627,7 +626,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="neon-edge" style="view-transition-name: f-neon-edge">
+      <li data-face="neon-edge">
         <a href="https://apps.garmin.com/apps/dc81e858-10b9-46a6-8a01-0c01572033f0">
           <picture>
             <source srcset="img/edge-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -638,7 +637,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="neon-noir" style="view-transition-name: f-neon-noir">
+      <li data-face="neon-noir">
         <a href="https://apps.garmin.com/apps/e463d238-7076-4949-9756-d3f59285d203">
           <picture>
             <source srcset="img/noir-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -649,7 +648,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="ticker" style="view-transition-name: f-ticker">
+      <li data-face="ticker">
         <a href="https://apps.garmin.com/apps/d14f2c95-1ad6-454e-9636-d297ec1781d6">
           <picture>
             <source srcset="img/ticker-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -660,7 +659,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="shuttle" style="view-transition-name: f-shuttle">
+      <li data-face="shuttle">
         <a href="https://apps.garmin.com/apps/94483fa6-207f-4439-b714-a4d1c7fa97c0">
           <picture>
             <source srcset="img/shuttle-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -671,7 +670,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="orb" style="view-transition-name: f-orb">
+      <li data-face="orb">
         <a href="https://apps.garmin.com/apps/7d97715c-2e87-4cb6-acc7-db551a73dcfc">
           <picture>
             <source srcset="img/orb-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -682,7 +681,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="blocks" style="view-transition-name: f-blocks">
+      <li data-face="blocks">
         <a href="https://apps.garmin.com/apps/48a46227-9510-4bc0-8c0c-e37f52a86181">
           <picture>
             <source srcset="img/blocks-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -693,7 +692,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="wall" style="view-transition-name: f-wall">
+      <li data-face="wall">
         <a href="https://apps.garmin.com/apps/d55670f3-8cf8-4ebf-9999-90a12664d0ce">
           <picture>
             <source srcset="img/wall-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -704,7 +703,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="lockup" style="view-transition-name: f-lockup">
+      <li data-face="lockup">
         <a href="https://apps.garmin.com/apps/0af0769d-af13-4187-9c5c-88439a84c033">
           <picture>
             <source srcset="img/lockup-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -715,7 +714,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="clack" style="view-transition-name: f-clack">
+      <li data-face="clack">
         <a href="https://apps.garmin.com/apps/62844ea6-22aa-4bd7-9d01-4dfb8e048750">
           <picture>
             <source srcset="img/clack-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -726,7 +725,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="readiness" style="view-transition-name: f-readiness">
+      <li data-face="readiness">
         <a href="https://apps.garmin.com/apps/78d01a69-12a3-46fa-b6ba-e79b440f833c">
           <img src="img/readiness-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">Readiness</h3>
@@ -734,7 +733,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="vessel" style="view-transition-name: f-vessel">
+      <li data-face="vessel">
         <a href="https://apps.garmin.com/apps/744760ba-2ee2-4c0d-ada9-12a7e502f9b6">
           <picture>
             <source srcset="img/vessel-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -745,7 +744,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="inscription" style="view-transition-name: f-inscription">
+      <li data-face="inscription">
         <a href="https://apps.garmin.com/apps/491cc91a-09e1-4fd9-b7f5-8dcc6eff0614">
           <picture>
             <source srcset="img/inscription-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -756,7 +755,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="overlap" style="view-transition-name: f-overlap">
+      <li data-face="overlap">
         <a href="https://apps.garmin.com/apps/0b67fd07-dbf4-4bc6-974b-344c4d78593a">
           <picture>
             <source srcset="img/overlap-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -767,7 +766,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="field" style="view-transition-name: f-field">
+      <li data-face="field">
         <a href="https://apps.garmin.com/apps/482f6139-7e6d-432c-b448-762fa167a467">
           <picture>
             <source srcset="img/field-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -778,7 +777,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="strata" style="view-transition-name: f-strata">
+      <li data-face="strata">
         <a href="https://apps.garmin.com/apps/b19aa78e-870c-4bdd-8060-1d9b9e0e6279">
           <picture>
             <source srcset="img/strata-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -789,7 +788,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="rings" style="view-transition-name: f-rings">
+      <li data-face="rings">
         <a href="https://apps.garmin.com/apps/607da8f9-d15c-4116-982d-faa381de3d5f">
           <picture>
             <source srcset="img/rings-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -800,7 +799,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="daylight" style="view-transition-name: f-daylight">
+      <li data-face="daylight">
         <a href="https://apps.garmin.com/apps/91c393da-910d-43e9-986f-8c2bbc84994c">
           <img src="img/daylight-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">Daylight</h3>
@@ -808,7 +807,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="horizon" style="view-transition-name: f-horizon">
+      <li data-face="horizon">
         <a href="https://apps.garmin.com/apps/c4305cc0-41b2-4604-9ab0-87e40858e8a4">
           <img src="img/horizon-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">Horizon</h3>
@@ -816,7 +815,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="night-sky" style="view-transition-name: f-night-sky">
+      <li data-face="night-sky">
         <a href="https://apps.garmin.com/apps/a9a5898b-4678-42e7-bb82-3ac7f378b438">
           <img src="img/nightsky-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">Night Sky</h3>
@@ -824,7 +823,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="today" style="view-transition-name: f-today">
+      <li data-face="today">
         <a href="https://apps.garmin.com/apps/b954d6a3-123c-4d78-ac5b-f61db6fe90d9">
           <img src="img/today-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">Today</h3>
@@ -832,7 +831,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="forage" style="view-transition-name: f-forage">
+      <li data-face="forage">
         <a href="https://apps.garmin.com/apps/65afb30e-8950-471a-bfda-65b926d8828f">
           <img src="img/forage-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">Forage</h3>
@@ -846,7 +845,7 @@
     <h2>Glances and apps</h2>
     <p class="sub">Free, with no ads and nothing collected.</p>
     <ul>
-      <li data-face="chargelog" style="view-transition-name: f-chargelog">
+      <li data-face="chargelog">
         <a href="https://apps.garmin.com/apps/ad9b2bae-dcae-4f47-b92f-709d309ebe91">
           <img class="logo" src="img/chargelog-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">ChargeLog</h3>
@@ -854,7 +853,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="battery-planner" style="view-transition-name: f-battery-planner">
+      <li data-face="battery-planner">
         <a href="https://apps.garmin.com/apps/2b0600c0-1bcd-41db-b00b-1181a7407c1d">
           <picture>
             <source srcset="img/battery-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -865,7 +864,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="tally" style="view-transition-name: f-tally">
+      <li data-face="tally">
         <a href="https://apps.garmin.com/apps/f638472c-694c-42fd-8d16-d51708d7640d">
           <picture>
             <source srcset="img/tally-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -876,7 +875,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="sound-level" style="view-transition-name: f-sound-level">
+      <li data-face="sound-level">
         <a href="https://apps.garmin.com/apps/9c478432-859b-4d73-9e76-8193771fdd66">
           <img src="img/sound-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">Sound Level</h3>
@@ -884,7 +883,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="stretching-god" style="view-transition-name: f-stretching-god">
+      <li data-face="stretching-god">
         <a href="https://apps.garmin.com/apps/23ceaee4-4ad6-4107-85dd-09e0e8deada4">
           <picture>
             <source srcset="img/stretch-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -895,7 +894,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="sauna-and-steam" style="view-transition-name: f-sauna-and-steam">
+      <li data-face="sauna-and-steam">
         <a href="https://apps.garmin.com/apps/a5da0e99-f413-4173-8cb2-54e90a7ab815">
           <picture>
             <source srcset="img/sauna-cover.jpg" media="(prefers-reduced-motion: reduce)">
@@ -906,7 +905,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="sun-and-moon" style="view-transition-name: f-sun-and-moon">
+      <li data-face="sun-and-moon">
         <a href="https://apps.garmin.com/apps/58e942b4-a87e-475d-a9d4-1cf8ec00551c">
           <img src="img/sunmoon-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">Sun and Moon</h3>
@@ -914,7 +913,7 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
-      <li data-face="sun-compass" style="view-transition-name: f-sun-compass">
+      <li data-face="sun-compass">
         <a href="https://apps.garmin.com/apps/80bfaa63-896c-417b-be49-b961ed2b4af4">
           <img src="img/suncompass-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">Sun Compass</h3>
