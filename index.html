@@ -1030,9 +1030,9 @@
       clearTimeout(telling);
       telling = setTimeout(function () { told.classList.remove("on"); }, 5000);
     }
-    // A switch by hand. The card being read (the one nearest the top of the screen) stays
-    // where it is, the page scrolled to keep it there, and the others move round it; with
-    // no card in sight the new list starts from its top.
+    // A switch by hand. At the top of the page nothing scrolls. Once the list's start has
+    // been scrolled past, the card being read (the one nearest the top of the screen) stays
+    // where it is, the page scrolled to keep it there, and the others change round it.
     function switchTo(name) {
       if (name === current) return;
       var edge = bar.offsetHeight, keep = null, near = 1e9;
@@ -1043,6 +1043,10 @@
         var d = li.dataset.face === kept ? -1 : Math.abs(r.top - edge - 40) + r.left / 1000;
         if (d < near) { near = d; keep = { face: li.dataset.face, top: r.top }; }
       });
+      // While the list's start is still on screen (the header above it in sight) a switch
+      // moves nothing: keeping a card that peeped in at the foot of the screen scrolled the
+      // header away (the owner, 2026-11-30). Only below that is a card kept.
+      if (document.getElementById(current).getBoundingClientRect().top >= edge) keep = null;
       if (keep) kept = keep.face;
       function change() {
         show(name);
