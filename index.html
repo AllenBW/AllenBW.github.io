@@ -64,15 +64,35 @@
   .series h3 { font-size: 22px; margin: 0 0 6px; }
   .bar { position: sticky; top: 0; z-index: 10; background: rgba(0, 0, 0, 0.86);
          -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
-  .bar-in { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; gap: 10px; align-items: center;
-            overflow-x: auto; scrollbar-width: none; }
-  .bar-in::-webkit-scrollbar { display: none; }
-  .chips { display: flex; gap: 4px; flex: none; }
+  .bar-in { position: relative; max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; gap: 10px;
+            align-items: center; }
+  /* The sections as chips while they fit. When they don't (a phone, or more
+     families than the bar is wide) the script sets .many and one menu takes
+     their place; with no script they scroll sideways. */
+  .chips { display: flex; gap: 4px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .menu { display: none; flex: 1; min-width: 0; }
+  .bar-in.many .chips { display: none; }
+  .bar-in.many .menu { display: block; }
+  .menu summary { list-style: none; cursor: pointer; font-size: 14px; color: var(--ink); border: 1px solid var(--line);
+                  border-radius: 999px; padding: 5px 14px; display: inline-flex; gap: 8px; align-items: center; max-width: 100%; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu summary::after { content: "▾"; color: var(--dim); flex: none; }
+  .menu summary:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+  .menu-now { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .menu-list { position: absolute; left: 16px; right: 16px; top: calc(100% + 6px); max-width: 380px; max-height: 70vh;
+               overflow-y: auto; background: #0b0a09; border: 1px solid var(--line); border-radius: 14px; padding: 6px;
+               box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7); }
+  .menu-list a { display: flex; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 10px;
+                 text-decoration: none; color: var(--ink); }
+  .menu-list a:hover, .menu-list a.on { background: #1a1815; }
+  .menu-list a span { color: var(--dim); }
   .chip { font-size: 14px; color: var(--dim); text-decoration: none; padding: 5px 12px; border-radius: 999px;
           border: 1px solid transparent; white-space: nowrap; }
   .chip:hover { color: var(--ink); }
   .chip.on { color: var(--ink); border-color: var(--line); }
-  .chip.soon { color: var(--glow); border-color: rgba(255, 207, 90, 0.35); }
+  .chip.soon { color: var(--glow); border-color: rgba(255, 207, 90, 0.35); flex: none; margin-left: auto; }
+  .chip.soon .n { display: none; }
   .chip.soon.on { border-color: var(--glow); }
   .teaser { display: flex; align-items: center; gap: 14px; margin-top: 24px; padding: 10px 16px 10px 12px; max-width: 40em;
             border: 1px solid rgba(255, 207, 90, 0.3); border-radius: 14px; text-decoration: none; color: var(--dim);
@@ -96,6 +116,7 @@
   picture { display: block; }
   img, .blank { display: block; width: 100%; height: auto; aspect-ratio: 1; }
   .blank { border: 1px solid var(--line); border-radius: 50%; }
+  img.logo { border-radius: 22%; }
   .name { font-size: 17px; font-weight: 600; margin: 12px 0 4px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
   .price { font-size: 13px; color: var(--glow); border: 1px solid currentColor; border-radius: 6px; padding: 0 6px; }
   li p { color: var(--dim); margin: 0 0 6px; font-size: 15px; }
@@ -122,6 +143,12 @@
     section.card { width: calc(100% - 24px); margin: 14px auto; padding: 24px 14px 28px; border-radius: 16px;
                    border-color: #26231f; }
     .teaser { gap: 10px; font-size: 15px; }
+    .bar-in { gap: 8px; padding: 8px 12px; }
+    .views { padding-right: 8px; }
+    .views button, .chip, .menu summary { font-size: 13px; padding: 4px 10px; }
+    .chip.soon .w { display: none; }
+    .chip.soon .n { display: inline; }
+    .menu-list { left: 12px; right: 12px; }
     .thumbs img { width: 36px; height: 36px; margin-left: -10px; }
     ul, ul.three { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
     .name { font-size: 15px; }
@@ -145,7 +172,12 @@
       <button type="button" data-view="families" aria-pressed="true">By family</button>
       <button type="button" data-view="kind" aria-pressed="false">By kind</button>
     </div>
-    <nav class="chips" aria-label="Sections"><a class="chip" data-for="families" href="#family-neon">Neon</a><a class="chip" data-for="families" href="#family-whole">Whole face</a><a class="chip" data-for="families" href="#family-picture">Time as picture</a><a class="chip" data-for="families" href="#family-sky">Sun and sky</a><a class="chip" data-for="families" href="#family-everyday">Every day</a><a class="chip" data-for="families" href="#family-jobs">One job</a><a class="chip" data-for="kind" href="#pro">Pro faces</a><a class="chip" data-for="kind" href="#face">Watch faces</a><a class="chip" data-for="kind" href="#app">Glances and apps</a><a class="chip soon" href="#soon">Coming soon</a></nav>
+    <nav class="chips" aria-label="Sections"><a class="chip" data-for="families" data-title="Neon" data-count="6" href="#family-neon">Neon</a><a class="chip" data-for="families" data-title="The whole face" data-count="6" href="#family-whole">Whole face</a><a class="chip" data-for="families" data-title="The time is the picture" data-count="4" href="#family-picture">Time as picture</a><a class="chip" data-for="families" data-title="Sun and sky" data-count="5" href="#family-sky">Sun and sky</a><a class="chip" data-for="families" data-title="Every day" data-count="5" href="#family-everyday">Every day</a><a class="chip" data-for="families" data-title="Made for one job" data-count="7" href="#family-jobs">One job</a><a class="chip" data-for="kind" data-title="Pro faces" data-count="3" href="#pro">Pro faces</a><a class="chip" data-for="kind" data-title="Watch faces" data-count="22" href="#face">Watch faces</a><a class="chip" data-for="kind" data-title="Glances and apps" data-count="8" href="#app">Glances and apps</a></nav>
+    <details class="menu">
+      <summary><span class="menu-now">Jump to</span></summary>
+      <div class="menu-list"></div>
+    </details>
+    <a class="chip soon" href="#soon"><span class="w">Coming soon</span><span class="n">Soon</span></a>
   </div>
 </div>
 <div id="families" class="view">
@@ -474,7 +506,7 @@
       </li>
       <li id="face-chargelog">
         <a href="https://apps.garmin.com/apps/ad9b2bae-dcae-4f47-b92f-709d309ebe91">
-          <img src="img/chargelog-cover.jpg" alt="" width="500" height="500" loading="lazy">
+          <img class="logo" src="img/chargelog-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">ChargeLog</h3>
           <p>Records every charge your watch takes, and sends each one to its phone app.</p>
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
@@ -810,7 +842,7 @@
     <ul>
       <li>
         <a href="https://apps.garmin.com/apps/ad9b2bae-dcae-4f47-b92f-709d309ebe91">
-          <img src="img/chargelog-cover.jpg" alt="" width="500" height="500" loading="lazy">
+          <img class="logo" src="img/chargelog-cover.jpg" alt="" width="500" height="500" loading="lazy">
           <h3 class="name">ChargeLog</h3>
           <p>Records every charge your watch takes, and sends each one to its phone app.</p>
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
@@ -939,12 +971,37 @@
     var views = document.querySelectorAll(".view");
     var buttons = document.querySelectorAll(".views button");
     var chips = document.querySelectorAll(".chip");
+    var bar = document.querySelector(".bar-in"), nav = document.querySelector(".chips");
+    var menu = document.querySelector(".menu"), list = menu.querySelector(".menu-list");
     var current = null;
+    // the menu that stands in for the chips: this view's sections, the one in sight named on its button
+    function fill() {
+      var now = "Jump to";
+      list.textContent = "";
+      chips.forEach(function (c) {
+        if (c.hidden || !c.dataset.title) return;
+        var a = document.createElement("a"), n = document.createElement("span");
+        a.href = c.getAttribute("href"); a.textContent = c.dataset.title;
+        n.textContent = c.dataset.count; a.appendChild(n);
+        if (c.classList.contains("on")) { a.className = "on"; now = c.firstChild.nodeValue; }   // the chip's short name
+        list.appendChild(a);
+      });
+      menu.querySelector(".menu-now").textContent = now;
+    }
+    // chips while they fit, the menu when they don't
+    function fit() {
+      bar.classList.remove("many");
+      bar.classList.toggle("many", nav.scrollWidth > nav.clientWidth + 1);
+    }
+    list.addEventListener("click", function () { menu.removeAttribute("open"); });
+    document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.removeAttribute("open"); });
+    window.addEventListener("resize", fit);
     document.querySelector(".views").hidden = false;
     function show(name, push) {
       current = name;
       views.forEach(function (v) { v.hidden = v.id !== name; });
       chips.forEach(function (c) { if (c.dataset.for) c.hidden = c.dataset.for !== name; });
+      fill(); fit();
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === name)); });
       if (push) {
         // a switch by hand: the new list fades in, from its start if the old one was scrolled into
@@ -970,7 +1027,7 @@
     buttons.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.view, true); }); });
     window.addEventListener("hashchange", fromHash);
     fromHash();
-    // light the chip of the section in the middle of the screen
+    // light the chip of the section being read: the one across a band just below the bar
     if ("IntersectionObserver" in window) {
       var seen = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
@@ -978,11 +1035,10 @@
           chips.forEach(function (c) {
             var on = c.getAttribute("href") === "#" + e.target.id;
             c.classList.toggle("on", on);
-            // keep the lit chip in sight where the bar scrolls sideways (phones)
-            if (on && !c.hidden) c.closest(".bar-in").scrollLeft = c.offsetLeft - 120;
           });
+          fill();
         });
-      }, { rootMargin: "-45% 0px -50% 0px" });
+      }, { rootMargin: "-15% 0px -80% 0px" });
       document.querySelectorAll("section.card").forEach(function (s) { seen.observe(s); });
     }
   })();
