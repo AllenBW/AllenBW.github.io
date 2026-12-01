@@ -47,6 +47,8 @@
   @media (hover: hover) { #soon:hover { border-color: rgba(255, 207, 90, 0.7); } }
   #soon > h2 { font-size: clamp(28px, 4.5vw, 40px); }
   .series { margin-top: 36px; scroll-margin-top: 80px; }
+  .pros { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--rule); scroll-margin-top: 80px; }
+  .pros h3 { font-size: 20px; margin: 0 0 6px; display: flex; gap: 10px; align-items: baseline; }
   .series h3 { font-size: 22px; margin: 0 0 6px; }
   .bar { position: sticky; top: 0; z-index: 10; background: rgba(0, 0, 0, 0.86);
          -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
@@ -173,6 +175,11 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
+    </ul>
+    <div class="pros" id="family-neon-pro">
+      <h3>Neon Pro <span class="price">$2.99 each</span></h3>
+      <p class="sub">The same faces with more on them, bought once through Garmin's store; buying one supports the free ones.</p>
+    <ul class="three">
       <li id="face-neon-sign-pro">
         <a href="https://apps.garmin.com/apps/b770631d-419e-4815-87cf-fe3a25656fe4">
           <picture>
@@ -207,6 +214,7 @@
         </a>
       </li>
     </ul>
+    </div>
   </section>
   <section id="family-whole" class="card">
     <p class="when">November 2026</p>
