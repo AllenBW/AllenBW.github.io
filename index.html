@@ -32,15 +32,47 @@
   .ethos { max-width: 40em; font-size: 18px; margin: 0 0 16px; }
   .ethos a { text-decoration-color: var(--dim); text-underline-offset: 3px; }
   .how { max-width: 40em; color: var(--dim); margin: 0; }
-  nav { margin-top: 24px; display: flex; gap: 8px 20px; flex-wrap: wrap; color: var(--dim); }
-  nav a { text-decoration: none; }
-  nav a:hover { color: var(--ink); }
-  section { padding-top: 48px; border-top: 1px solid var(--rule); margin-top: 24px; }
+  header nav { margin-top: 24px; display: flex; gap: 8px 20px; flex-wrap: wrap; color: var(--dim); }
+  header nav a { text-decoration: none; }
+  header nav a:hover { color: var(--ink); }
+  section.card { width: calc(100% - 32px); max-width: 1088px; margin: 20px auto; padding: 32px 28px 36px;
+                 border: 1px solid #1c1a17; border-radius: 20px; scroll-margin-top: 80px;
+                 transition: border-color 0.25s; }   /* no background: the covers' black must stay the page's */
+  section.card.featured { border-color: #3a3122; }
+  @media (hover: hover) {
+    section.card:hover { border-color: #3f3a33; }
+    section.card.featured:hover { border-color: #5c4c2c; }
+  }
+  #soon { border-color: rgba(255, 207, 90, 0.45); margin-top: 48px; }
+  @media (hover: hover) { #soon:hover { border-color: rgba(255, 207, 90, 0.7); } }
+  #soon > h2 { font-size: clamp(28px, 4.5vw, 40px); }
+  .series { margin-top: 36px; scroll-margin-top: 80px; }
+  .series h3 { font-size: 22px; margin: 0 0 6px; }
+  .bar { position: sticky; top: 0; z-index: 10; background: rgba(0, 0, 0, 0.86);
+         -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+  .bar-in { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; gap: 10px; align-items: center;
+            overflow-x: auto; scrollbar-width: none; }
+  .bar-in::-webkit-scrollbar { display: none; }
+  .chips { display: flex; gap: 4px; flex: none; }
+  .chip { font-size: 14px; color: var(--dim); text-decoration: none; padding: 5px 12px; border-radius: 999px;
+          border: 1px solid transparent; white-space: nowrap; }
+  .chip:hover { color: var(--ink); }
+  .chip.on { color: var(--ink); border-color: var(--line); }
+  .chip.soon { color: var(--glow); border-color: rgba(255, 207, 90, 0.35); }
+  .chip.soon.on { border-color: var(--glow); }
+  .teaser { display: flex; align-items: center; gap: 14px; margin-top: 24px; padding: 10px 16px 10px 12px; max-width: 40em;
+            border: 1px solid rgba(255, 207, 90, 0.3); border-radius: 14px; text-decoration: none; color: var(--dim);
+            transition: border-color 0.25s; }
+  .teaser:hover, .teaser:focus-visible { border-color: var(--glow); color: var(--ink); }
+  .teaser strong { color: var(--glow); font-weight: 600; margin-right: 4px; }
+  .thumbs { display: flex; flex: none; }
+  .thumbs img { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #000; margin-left: -12px; background: #000; }
+  .thumbs img:first-child { margin-left: 0; }
   h2 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
   .sub { color: var(--dim); margin: 0 0 24px; max-width: 42em; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px 24px;
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-  ul.three { grid-template-columns: repeat(auto-fill, minmax(max(240px, calc((100% - 48px) / 3)), 1fr)); }
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  ul.three { grid-template-columns: repeat(auto-fill, minmax(max(220px, calc((100% - 48px) / 3)), 1fr)); }
   li a { display: flex; flex-direction: column; height: 100%; text-decoration: none; border-radius: 8px; }
   li a:focus-visible { outline: 2px solid var(--glow); outline-offset: 4px; }
   picture { display: block; }
@@ -52,20 +84,16 @@
   .go { font-size: 14px; color: var(--dim); margin-top: auto; padding-top: 4px; }
   li a:hover .go, li a:focus-visible .go { color: var(--ink); }
   li a:hover .name { text-decoration: underline; text-underline-offset: 3px; }
-  .views { max-width: 1120px; margin: 0 auto; padding: 0 16px 8px; display: flex; gap: 8px; }
-  .views button { font: inherit; font-size: 15px; color: var(--dim); background: none; cursor: pointer;
-                  border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; }
+  .views { display: flex; gap: 6px; flex: none; padding-right: 10px; border-right: 1px solid var(--rule); }
+  .views button { font: inherit; font-size: 14px; white-space: nowrap; color: var(--dim); background: none; cursor: pointer;
+                  border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; }
   .views button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
   .views button:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
   [hidden] { display: none !important; }
   .note { font-size: 14px; font-weight: 400; color: var(--dim); border: 1px dashed var(--dim);
           border-radius: 6px; padding: 1px 8px; margin-left: 8px; vertical-align: middle; letter-spacing: 0; }
-  #soon-head { margin-top: 64px; }
-  #soon-head h2 { font-size: clamp(28px, 4.5vw, 40px); }
   .when { font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); margin: 0 0 6px; }
   section.featured .when { color: var(--glow); }
-  section.soon { border-top: 0; margin-top: 0; padding-top: 32px; }
-  section.soon h3 { font-size: 22px; margin: 0 0 6px; }
   footer { border-top: 1px solid var(--rule); margin-top: 64px; padding-top: 24px; padding-bottom: 48px;
            color: var(--dim); font-size: 14px; }
   footer p { margin: 0 0 6px; }
@@ -73,7 +101,10 @@
     header { padding-top: 36px; padding-bottom: 24px; }
     .lede, .ethos { font-size: 16px; }
     .lede { margin-bottom: 16px; }
-    section { padding-top: 32px; }
+    section.card { width: calc(100% - 24px); margin: 14px auto; padding: 24px 14px 28px; border-radius: 16px;
+                   border-color: #26231f; }
+    .teaser { gap: 10px; font-size: 15px; }
+    .thumbs img { width: 36px; height: 36px; margin-left: -10px; }
     ul, ul.three { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
     .name { font-size: 15px; }
     li p { font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -87,14 +118,20 @@
   <p class="lede">Watch faces and apps for Garmin's round AMOLED watches (fēnix 8 and 9, epix, Forerunner, Venu, vívoactive and more), from Bluffworks LLC.</p>
   <p class="ethos">Every face and app here is free but the three Neon Pro faces, with no ads and nothing collected from you, and the free faces' source is <a href="https://github.com/AllenBW/garmin-widgets">open for anyone to read</a>. The Pros, $2.99 each, put your day on the Neon faces and help pay for the free ones. Want a face to do something it doesn't? Write to <a href="mailto:bluffworksllc@gmail.com">bluffworksllc@gmail.com</a> and, if it can be done, I'll make it, for you and everyone who has it.</p>
   <p class="how">To get one, tap it: it opens in Garmin's Connect IQ store. Install it from the Connect IQ app on your phone, then choose it on your watch.</p>
-  <nav><a href="#soon">Coming soon</a><a href="https://github.com/AllenBW/garmin-widgets">Source</a><a href="mailto:bluffworksllc@gmail.com">bluffworksllc@gmail.com</a></nav>
+  <nav><a href="https://github.com/AllenBW/garmin-widgets">Source</a><a href="mailto:bluffworksllc@gmail.com">bluffworksllc@gmail.com</a></nav>
+  <a class="teaser" href="#soon"><span class="thumbs"><img src="img/fathom-cover.jpg" alt="" width="44" height="44"><img src="img/ridge-cover.jpg" alt="" width="44" height="44"><img src="img/dune-cover.jpg" alt="" width="44" height="44"><img src="img/contour-cover.jpg" alt="" width="44" height="44"></span><span><strong>Coming soon</strong> Terrain, four free faces of land and water, and something bizarre.</span></a>
 </header>
-<div class="views" role="group" aria-label="View" hidden>
-  <button type="button" data-view="families" aria-pressed="true">By family</button>
-  <button type="button" data-view="kind" aria-pressed="false">By kind</button>
+<div class="bar">
+  <div class="bar-in">
+    <div class="views" role="group" aria-label="View" hidden>
+      <button type="button" data-view="families" aria-pressed="true">By family</button>
+      <button type="button" data-view="kind" aria-pressed="false">By kind</button>
+    </div>
+    <nav class="chips" aria-label="Sections"><a class="chip" data-for="families" href="#family-neon">Neon</a><a class="chip" data-for="families" href="#family-whole">Whole face</a><a class="chip" data-for="families" href="#family-picture">Time as picture</a><a class="chip" data-for="families" href="#family-sky">Sun and sky</a><a class="chip" data-for="families" href="#family-everyday">Every day</a><a class="chip" data-for="families" href="#family-jobs">One job</a><a class="chip" data-for="kind" href="#pro">Pro faces</a><a class="chip" data-for="kind" href="#face">Watch faces</a><a class="chip" data-for="kind" href="#app">Glances and apps</a><a class="chip soon" href="#soon">Coming soon</a></nav>
+  </div>
 </div>
 <div id="families" class="view">
-  <section id="family-neon" class="featured">
+  <section id="family-neon" class="card featured">
     <p class="when">Newest · November 2026</p>
     <h2>Neon</h2>
     <p class="sub">Every colour a tube a sign shop can bend, glowing on black. Three free faces, then a Pro of each with six readings of your choosing bent into its border: $2.99, once, through Garmin's store.</p>
@@ -167,7 +204,7 @@
       </li>
     </ul>
   </section>
-  <section id="family-whole">
+  <section id="family-whole" class="card">
     <p class="when">November 2026</p>
     <h2>The whole face</h2>
     <p class="sub">The whole screen in numbers, every reading among them, coloured by what it is. Blocks, Wall and Lockup first; a week later Ticker, Shuttle and Orb, where whatever changed while you were away moves when you look.</p>
@@ -240,7 +277,7 @@
       </li>
     </ul>
   </section>
-  <section id="family-picture">
+  <section id="family-picture" class="card">
     <p class="when">November 2026</p>
     <h2>The time is the picture</h2>
     <p class="sub">The digits are the drawing: glasses that fill to your readings, a coin struck with the time, a poster of enormous hours, a split-flap clock.</p>
@@ -291,7 +328,7 @@
       </li>
     </ul>
   </section>
-  <section id="family-sky">
+  <section id="family-sky" class="card">
     <p class="when">November 2026</p>
     <h2>Sun and sky</h2>
     <p class="sub">Worked out on the watch from where you are: the day's light, the next twelve hours, the stars overhead and the Sun's path. Only Horizon's rain and calendar need the phone.</p>
@@ -338,7 +375,7 @@
       </li>
     </ul>
   </section>
-  <section id="family-everyday">
+  <section id="family-everyday" class="card">
     <p class="when">November 2026</p>
     <h2>Every day</h2>
     <p class="sub">Faces to wear all day: the time large, and the readings you look at most.</p>
@@ -394,7 +431,7 @@
       </li>
     </ul>
   </section>
-  <section id="family-jobs">
+  <section id="family-jobs" class="card">
     <p class="when">November 2026</p>
     <h2>Made for one job</h2>
     <p class="sub">A glance, an app or a face that does one thing well: the battery, a count, a sauna, a stretch, the room's noise, the bees.</p>
@@ -471,7 +508,7 @@
   </section>
 </div>
 <div id="kind" class="view">
-  <section id="pro">
+  <section id="pro" class="card">
     <h2>Pro faces</h2>
     <p class="sub">Neon with your day on it: six readings you choose, in tube. $2.99 each, once.</p>
     <ul class="three">
@@ -510,7 +547,7 @@
       </li>
     </ul>
   </section>
-  <section id="face">
+  <section id="face" class="card">
     <h2>Watch faces</h2>
     <p class="sub">Free, with no ads and nothing collected.</p>
     <ul>
@@ -740,7 +777,7 @@
       </li>
     </ul>
   </section>
-  <section id="app">
+  <section id="app" class="card">
     <h2>Glances and apps</h2>
     <p class="sub">Free, with no ads and nothing collected.</p>
     <ul>
@@ -823,12 +860,10 @@
     </ul>
   </section>
 </div>
-<section id="soon-head">
+<section id="soon" class="card">
   <h2>Coming soon</h2>
   <p class="sub">What's being made now.</p>
-</section>
-<div id="soon">
-  <section id="soon-terrain" class="soon">
+  <div id="soon-terrain" class="series">
     <h3>Terrain</h3>
     <p class="sub">Land and water: a topographic map, a line of ridges, dunes and the sea, three of them lit by the Sun where it really is in your sky and the Moon in tonight's phase. Four faces, all free.</p>
     <ul>
@@ -857,12 +892,12 @@
         <span class="go">Coming soon</span>
       </li>
     </ul>
-  </section>
-  <section id="soon-bizarre" class="soon">
+  </div>
+  <div id="soon-bizarre" class="series">
     <h3>Bizarre <span class="note">working title</span></h3>
     <p class="sub">Everyday things that show what your watch is sensing, and behave the way those things do: things you've never seen on a watch, that you understand at a glance.</p>
-  </section>
-</div>
+  </div>
+</section>
 <footer>
   <p>Each face above opens its listing in Garmin's Connect IQ store.</p>
   <p>Questions, requests and problems: <a href="mailto:bluffworksllc@gmail.com">bluffworksllc@gmail.com</a>. Bluffworks LLC.</p>
@@ -874,11 +909,13 @@
   (function () {
     var views = document.querySelectorAll(".view");
     var buttons = document.querySelectorAll(".views button");
+    var chips = document.querySelectorAll(".chip");
     var current = null;
     document.querySelector(".views").hidden = false;
     function show(name, push) {
       current = name;
       views.forEach(function (v) { v.hidden = v.id !== name; });
+      chips.forEach(function (c) { if (c.dataset.for) c.hidden = c.dataset.for !== name; });
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === name)); });
       if (push) history.replaceState(null, "", "#" + name);
     }
@@ -893,6 +930,21 @@
     buttons.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.view, true); }); });
     window.addEventListener("hashchange", fromHash);
     fromHash();
+    // light the chip of the section in the middle of the screen
+    if ("IntersectionObserver" in window) {
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          chips.forEach(function (c) {
+            var on = c.getAttribute("href") === "#" + e.target.id;
+            c.classList.toggle("on", on);
+            // keep the lit chip in sight where the bar scrolls sideways (phones)
+            if (on && !c.hidden) c.closest(".bar-in").scrollLeft = c.offsetLeft - 120;
+          });
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      document.querySelectorAll("section.card").forEach(function (s) { seen.observe(s); });
+    }
   })();
 </script>
 </body>
