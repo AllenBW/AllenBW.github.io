@@ -43,10 +43,22 @@
     section.card:hover { border-color: #3f3a33; }
     section.card.featured:hover { border-color: #5c4c2c; }
   }
-  #soon { border-color: rgba(255, 207, 90, 0.45); margin-top: 48px; }
+  #soon { border-color: rgba(255, 207, 90, 0.45); margin-top: 24px; }
   @media (hover: hover) { #soon:hover { border-color: rgba(255, 207, 90, 0.7); } }
   #soon > h2 { font-size: clamp(28px, 4.5vw, 40px); }
   .series { margin-top: 36px; scroll-margin-top: 80px; }
+  /* what the list is, where it ends, and the line between it and what isn't out yet */
+  .showing, .end, .apart { width: calc(100% - 32px); max-width: 1088px; margin-left: auto; margin-right: auto; }
+  .view { padding-top: 28px; }   /* padding, so a switch scrolls to above the label, not onto it */
+  .showing { margin-top: 0; margin-bottom: 0; color: var(--dim); }
+  .showing strong { color: var(--ink); font-weight: 600; }
+  .end { margin-top: 24px; margin-bottom: 0; color: var(--dim); font-size: 14px; text-align: center; }
+  .apart { display: flex; align-items: center; gap: 16px; margin-top: 56px; margin-bottom: 0; color: var(--glow);
+           font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .apart::before, .apart::after { content: ""; flex: 1; height: 1px; background: rgba(255, 207, 90, 0.35); }
+  .view.swap { animation: swap 0.35s ease-out; }
+  @keyframes swap { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .view.swap { animation: none; } }
   .pros { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--rule); scroll-margin-top: 80px; }
   .pros h3 { font-size: 20px; margin: 0 0 6px; display: flex; gap: 10px; align-items: baseline; }
   .series h3 { font-size: 22px; margin: 0 0 6px; }
@@ -137,6 +149,7 @@
   </div>
 </div>
 <div id="families" class="view">
+  <p class="showing"><strong>33 faces and apps, by family.</strong> The newest family first.</p>
   <section id="family-neon" class="card featured">
     <p class="when">Newest · November 2026</p>
     <h2>Neon</h2>
@@ -518,8 +531,10 @@
       </li>
     </ul>
   </section>
+  <p class="end">That's all 33.</p>
 </div>
 <div id="kind" class="view">
+  <p class="showing"><strong>The same 33, by kind.</strong> Pro faces, watch faces, then glances and apps; the newest first in each.</p>
   <section id="pro" class="card">
     <h2>Pro faces</h2>
     <p class="sub">Neon with your day on it: six readings you choose, in tube. $2.99 each, once.</p>
@@ -871,7 +886,9 @@
       </li>
     </ul>
   </section>
+  <p class="end">That's all 33.</p>
 </div>
+<p class="apart"><span>Not out yet</span></p>
 <section id="soon" class="card">
   <h2>Coming soon</h2>
   <p class="sub">What's being made now.</p>
@@ -929,7 +946,14 @@
       views.forEach(function (v) { v.hidden = v.id !== name; });
       chips.forEach(function (c) { if (c.dataset.for) c.hidden = c.dataset.for !== name; });
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === name)); });
-      if (push) history.replaceState(null, "", "#" + name);
+      if (push) {
+        // a switch by hand: the new list fades in, from its start if the old one was scrolled into
+        var v = document.getElementById(name);
+        v.classList.remove("swap"); void v.offsetWidth; v.classList.add("swap");
+        var top = v.getBoundingClientRect().top - document.querySelector(".bar").offsetHeight;
+        if (top < 0) window.scrollBy(0, top);
+        history.replaceState(null, "", "#" + name);
+      }
     }
     function fromHash() {
       var h = location.hash.slice(1);
