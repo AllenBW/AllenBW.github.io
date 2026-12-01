@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AllenBW watch faces</title>
+<meta name="description" content="Watch faces and apps for Garmin's round AMOLED watches, free, with no ads and nothing collected, and Pro neon faces at $2.99.">
+<meta name="color-scheme" content="dark">
+<style>
+  :root { --bg: #000; --ink: #ece7df; --dim: #8f897f; --rule: #24211d; --glow: #ffcf5a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: inherit; }
+  header, section, footer { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 72px; padding-bottom: 40px; }
+  h1 { font-size: clamp(36px, 7vw, 64px); line-height: 1; margin: 0 0 12px; letter-spacing: -0.02em; font-weight: 700; }
+  .lede { color: var(--dim); font-size: 18px; margin: 0 0 28px; }
+  .ethos { max-width: 40em; font-size: 18px; margin: 0; }
+  .ethos a { text-decoration-color: var(--dim); text-underline-offset: 3px; }
+  nav { margin-top: 28px; display: flex; gap: 20px; flex-wrap: wrap; color: var(--dim); }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--ink); }
+  section { padding-top: 48px; border-top: 1px solid var(--rule); margin-top: 24px; }
+  h2 { font-size: 24px; margin: 0 0 4px; }
+  .sub { color: var(--dim); margin: 0 0 24px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px 24px;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  li a { display: block; text-decoration: none; }
+  img, .blank { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+  .blank { display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; color: var(--dim); }
+  h3 { font-size: 18px; margin: 12px 0 4px; display: flex; gap: 10px; align-items: baseline; }
+  .price { font-size: 13px; color: var(--glow); border: 1px solid currentColor; border-radius: 6px; padding: 0 6px; }
+  li p { color: var(--dim); margin: 0 0 6px; font-size: 15px; }
+  .go { font-size: 14px; color: var(--dim); }
+  li a:hover .go, li a:focus-visible .go { color: var(--ink); }
+  li a:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+  footer { border-top: 1px solid var(--rule); margin-top: 64px; padding-top: 24px; padding-bottom: 48px;
+           color: var(--dim); font-size: 14px; }
+  footer p { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AllenBW</h1>
+  <p class="lede">Watch faces and apps for Garmin's round AMOLED watches: fēnix, epix, Forerunner, Venu, vívoactive and more.</p>
+  <p class="ethos">The faces and apps here are free, with no ads and nothing collected from you, and their source is <a href="https://github.com/AllenBW/garmin-widgets">open for anyone to read</a>. The Pro faces, $2.99 each, put your day on the neon faces and pay for the rest. Want a face to do something it doesn't? Write to <a href="mailto:bluffworksllc@gmail.com">bluffworksllc@gmail.com</a> and I'll make it, for you and everyone who has it.</p>
+  <nav><a href="#pro">Pro faces</a><a href="#face">Watch faces</a><a href="#app">Glances and apps</a><a href="https://github.com/AllenBW/garmin-widgets">Source</a><a href="mailto:bluffworksllc@gmail.com">bluffworksllc@gmail.com</a></nav>
+</header>
+  <section id="pro">
+    <h2>Pro faces</h2>
+    <p class="sub">Neon with your day on it: six readings you choose, in tube. $2.99 each.</p>
+    <ul>
+      <li>
+        <a href="https://apps.garmin.com/apps/53458f16-a5db-4ac1-bd62-847a1233d8a7">
+          <img src="img/edgepro-cover.png" alt="Neon Edge Pro" width="500" height="500" loading="lazy">
+          <h3>Neon Edge Pro<span class="price">$2.99</span></h3>
+          <p>Neon Edge with six readings of your choosing, set into a border round the time.</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/b770631d-419e-4815-87cf-fe3a25656fe4">
+          <img src="img/signpro-cover.png" alt="Neon Sign Pro" width="500" height="500" loading="lazy">
+          <h3>Neon Sign Pro<span class="price">$2.99</span></h3>
+          <p>The Pro of Neon Sign: the same time as a neon sign on a black wall, each numeral bent from one glass tube, the hours over the minutes, and…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/2d9d5021-afc8-4066-b1f7-5d32e1b3f867">
+          <img src="img/noirpro-cover.png" alt="Neon Noir Pro" width="500" height="500" loading="lazy">
+          <h3>Neon Noir Pro<span class="price">$2.99</span></h3>
+          <p>Neon Noir with six readings of your choosing, set into the dial&#x27;s border.</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section id="face">
+    <h2>Watch faces</h2>
+    <p class="sub">Free, with no ads and nothing collected.</p>
+    <ul>
+      <li>
+        <a href="https://apps.garmin.com/apps/e463d238-7076-4949-9756-d3f59285d203">
+          <img src="img/noir-cover.png" alt="Neon Noir" width="500" height="500" loading="lazy">
+          <h3>Neon Noir</h3>
+          <p>An analog dial in neon on black. The hands are loops of glowing tube, the hour hand short and the minute hand long; the twelve is a pair of…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/dc81e858-10b9-46a6-8a01-0c01572033f0">
+          <img src="img/edge-cover.png" alt="Neon Edge" width="500" height="500" loading="lazy">
+          <h3>Neon Edge</h3>
+          <p>The time in neon, and the numbers themselves left dark: only their edges are lit.</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/549071dd-005d-4d20-8505-b4926b390ae8">
+          <img src="img/sign-cover.png" alt="Neon Sign" width="500" height="500" loading="lazy">
+          <h3>Neon Sign</h3>
+          <p>The time as a neon sign on a black wall: each numeral bent from one glass tube, the hours over the minutes, set a little left of centre…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/7d97715c-2e87-4cb6-acc7-db551a73dcfc">
+          <img src="img/orb-cover.png" alt="Orb" width="500" height="500" loading="lazy">
+          <h3>Orb</h3>
+          <p>Rows of numbers printed round a globe, crowding and dimming toward its edge.</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/94483fa6-207f-4439-b714-a4d1c7fa97c0">
+          <img src="img/shuttle-cover.png" alt="Shuttle" width="500" height="500" loading="lazy">
+          <h3>Shuttle</h3>
+          <p>Rows of numbers stacked like a wood-type poster, reaching the edge of the screen all the way round, in block numerals whose end digits bend…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/d14f2c95-1ad6-454e-9636-d297ec1781d6">
+          <img src="img/ticker-cover.png" alt="Ticker" width="500" height="500" loading="lazy">
+          <h3>Ticker</h3>
+          <p>The time as a tape of minutes across the middle, in block numerals, with the minute before it just showing at the edge.</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/78d01a69-12a3-46fa-b6ba-e79b440f833c">
+          <img src="img/readiness-cover.jpg" alt="Readiness" width="500" height="500" loading="lazy">
+          <h3>Readiness</h3>
+          <p>Your body metrics without opening a widget: Body Battery and stress as two gauges round the time, with the sleep score, recovery time and…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/62844ea6-22aa-4bd7-9d01-4dfb8e048750">
+          <img src="img/clack-cover.png" alt="Clack" width="500" height="500" loading="lazy">
+          <h3>Clack</h3>
+          <p>A split-flap clock with no case: four leaves, one to a digit, dark plastic split by the slot with the pivot pins at its ends, the numbers…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/0af0769d-af13-4187-9c5c-88439a84c033">
+          <img src="img/lockup-cover.png" alt="Lockup" width="500" height="500" loading="lazy">
+          <h3>Lockup</h3>
+          <p>Rows of numbers stacked like a wood-type poster, reaching the edge of the screen all the way round, in block numerals of its own whose end…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/d55670f3-8cf8-4ebf-9999-90a12664d0ce">
+          <img src="img/wall-cover.png" alt="Wall" width="500" height="500" loading="lazy">
+          <h3>Wall</h3>
+          <p>A wall of small digits, all taken from your readings, with the time as large as the screen made of the brightest of them.</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/48a46227-9510-4bc0-8c0c-e37f52a86181">
+          <img src="img/blocks-cover.png" alt="Blocks" width="500" height="500" loading="lazy">
+          <h3>Blocks</h3>
+          <p>The whole screen in numbers, with no labels: the hours large in the upper left and the minutes in the lower right, every other reading…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/0b67fd07-dbf4-4bc6-974b-344c4d78593a">
+          <img src="img/overlap-cover.png" alt="Overlap" width="500" height="500" loading="lazy">
+          <h3>Overlap</h3>
+          <p>A poster for your wrist: the hours enormous and quiet, cropped by the edge of the screen and tinted by your accent, with the minutes bright…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/491cc91a-09e1-4fd9-b7f5-8dcc6eff0614">
+          <img src="img/inscription-cover.png" alt="Inscription" width="500" height="500" loading="lazy">
+          <h3>Inscription</h3>
+          <p>A coin: the time struck large in the middle, the date and five readings set round the rim in capitals inside a beaded edge: the weather…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/744760ba-2ee2-4c0d-ada9-12a7e502f9b6">
+          <img src="img/vessel-cover.png" alt="Vessel" width="500" height="500" loading="lazy">
+          <h3>Vessel</h3>
+          <p>The time as two glasses that fill to your readings: the hours fill to the temperature (between today&#x27;s low and high) and the minutes to…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/482f6139-7e6d-432c-b448-762fa167a467">
+          <img src="img/field-cover.png" alt="Field" width="500" height="500" loading="lazy">
+          <h3>Field</h3>
+          <p>An everyday face: the time large and legible, a 24-hour daylight ring (or steps, or battery), three readings you choose (heart rate, steps…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/a9a5898b-4678-42e7-bb82-3ac7f378b438">
+          <img src="img/nightsky-cover.jpg" alt="Night Sky" width="500" height="500" loading="lazy">
+          <h3>Night Sky</h3>
+          <p>The real sky over you right now: the bright stars, the constellations, the Moon and the planets, worked out on the watch from your last…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/c4305cc0-41b2-4604-9ab0-87e40858e8a4">
+          <img src="img/horizon-cover.jpg" alt="Horizon" width="500" height="500" loading="lazy">
+          <h3>Horizon</h3>
+          <p>The bezel is the next twelve hours: the chance of rain each hour, dark after sunset, and where the sun sets or rises and your next calendar…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/91c393da-910d-43e9-986f-8c2bbc84994c">
+          <img src="img/daylight-cover.jpg" alt="Daylight" width="500" height="500" loading="lazy">
+          <h3>Daylight</h3>
+          <p>A 24-hour sun dial. The day&#x27;s light runs round the edge, with golden hours marked and how much light is left, plus altitude and the…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/b954d6a3-123c-4d78-ac5b-f61db6fe90d9">
+          <img src="img/today-cover.jpg" alt="Today" width="500" height="500" loading="lazy">
+          <h3>Today</h3>
+          <p>One plain list and nothing else: the next sunrise or sunset, the time in 24-hour form, the date, the moon and its phase, heart rate, the…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/65afb30e-8950-471a-bfda-65b926d8828f">
+          <img src="img/forage-cover.jpg" alt="Forage" width="500" height="500" loading="lazy">
+          <h3>Forage</h3>
+          <p>For beekeepers. Whether your bees are flying right now, the next good hours to open the hive (warm, calm, dry, late morning to…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/607da8f9-d15c-4116-982d-faa381de3d5f">
+          <img src="img/rings-cover.png" alt="Rings" width="500" height="500" loading="lazy">
+          <h3>Rings</h3>
+          <p>Three goal rings open to the right (steps, floors and Body Battery) with their numbers written along the curves, and the day&#x27;s readings…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/b19aa78e-870c-4bdd-8060-1d9b9e0e6279">
+          <img src="img/strata-cover.png" alt="Strata" width="500" height="500" loading="lazy">
+          <h3>Strata</h3>
+          <p>The day&#x27;s readings set into a field of soil layers that part round each one like water round a stone.</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section id="app">
+    <h2>Glances and apps</h2>
+    <p class="sub">Free, with no ads and nothing collected.</p>
+    <ul>
+      <li>
+        <a href="https://apps.garmin.com/apps/ad9b2bae-dcae-4f47-b92f-709d309ebe91">
+          <div class="blank">ChargeLog</div>
+          <h3>ChargeLog</h3>
+          <p>ChargeLog records every charge your watch takes.</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/2b0600c0-1bcd-41db-b00b-1181a7407c1d">
+          <img src="img/battery-cover.png" alt="Battery Planner" width="500" height="500" loading="lazy">
+          <h3>Battery Planner</h3>
+          <p>Tells you when to charge, and how long the charge will take.</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/23ceaee4-4ad6-4107-85dd-09e0e8deada4">
+          <img src="img/stretch-cover.png" alt="Stretching God" width="500" height="500" loading="lazy">
+          <h3>Stretching God</h3>
+          <p>Guided stretching with a coach on your wrist.</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/f638472c-694c-42fd-8d16-d51708d7640d">
+          <img src="img/tally-cover.png" alt="Tally" width="500" height="500" loading="lazy">
+          <h3>Tally</h3>
+          <p>Buttons you make, one tap to log, and the pattern they draw.</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/9c478432-859b-4d73-9e76-8193771fdd66">
+          <img src="img/sound-cover.jpg" alt="Sound Level" width="500" height="500" loading="lazy">
+          <h3>Sound Level</h3>
+          <p>Experimental. An approximate sound level meter from the watch microphone: the level in decibels coloured by how loud it is, NIOSH&#x27;s daily…</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/80bfaa63-896c-417b-be49-b961ed2b4af4">
+          <img src="img/suncompass-cover.jpg" alt="Sun Compass" width="500" height="500" loading="lazy">
+          <h3>Sun Compass</h3>
+          <p>A compass rose that turns with the watch, with today&#x27;s path of the sun drawn across it: where it rises, where it is now and where it sets.</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/58e942b4-a87e-475d-a9d4-1cf8ec00551c">
+          <img src="img/sunmoon-cover.jpg" alt="Sun and Moon" width="500" height="500" loading="lazy">
+          <h3>Sun and Moon</h3>
+          <p>The next sunrise or sunset, golden and blue hour, and the moon&#x27;s phase, worked out on the watch, offline.</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://apps.garmin.com/apps/a5da0e99-f413-4173-8cb2-54e90a7ab815">
+          <img src="img/sauna-cover.png" alt="Sauna and Steam" width="500" height="500" loading="lazy">
+          <h3>Sauna and Steam</h3>
+          <p>Times a sauna or steam-room visit round by round.</p>
+          <span class="go">In the Connect IQ store</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+<footer>
+  <p>Install from the Connect IQ app on your phone; each picture opens its listing.</p>
+  <p>Questions, requests and problems: <a href="mailto:bluffworksllc@gmail.com">bluffworksllc@gmail.com</a>. Bluffworks LLC.</p>
+  <p>Not affiliated with Garmin. Garmin, fēnix, epix, Forerunner, Venu, vívoactive and Connect IQ are trademarks of Garmin Ltd. or its subsidiaries.</p>
+</footer>
+</body>
+</html>
