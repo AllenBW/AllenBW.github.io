@@ -56,14 +56,20 @@
   .apart { display: flex; align-items: center; gap: 16px; margin-top: 56px; margin-bottom: 0; color: var(--glow);
            font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
   .apart::before, .apart::after { content: ""; flex: 1; height: 1px; background: rgba(255, 207, 90, 0.35); }
-  /* A switch of view (the script's switchTo) is a soft cross-fade and nothing more: the card
-     being read stays where it is and no card travels. Cards gliding to their new places were
-     tried and were jarring (the owner, 2026-11-30); don't bring them back. */
+  /* A switch of view (the script's switchTo) has to be followable: a slow cross-fade, the card
+     being read kept where it is and ringed for a moment, and a line under the bar saying what
+     happened. No card travels: cards gliding to their new places were tried and were jarring,
+     and a quarter-second fade was too quick to follow (the owner, 2026-11-30). */
   .bar { view-transition-name: bar; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; animation-timing-function: ease; }
-  .view.swap { animation: swap 0.3s ease-out; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.8s; animation-timing-function: ease-in-out; }
+  li.kept { outline: 2px solid rgba(255, 207, 90, 0.7); outline-offset: 8px; animation: spot 3s ease-out forwards; }
+  .told { position: absolute; left: 0; right: 0; top: 100%; width: fit-content; max-width: calc(100% - 32px);
+          margin: 10px auto 0; padding: 7px 16px; border-radius: 999px; background: #14120f; border: 1px solid var(--line);
+          color: var(--ink); font-size: 14px; text-align: center; opacity: 0; transition: opacity 0.5s; pointer-events: none; }
+  .told.on { opacity: 1; }
+  .view.swap { animation: swap 0.8s ease-in-out; }
   @keyframes swap { from { opacity: 0; } to { opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) { .view.swap { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .view.swap, li.kept { animation: none; } .told { transition: none; } }
   .pros { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--rule); scroll-margin-top: 80px; }
   .pros h3 { font-size: 20px; margin: 0 0 6px; display: flex; gap: 10px; align-items: baseline; }
   .series h3 { font-size: 22px; margin: 0 0 6px; }
@@ -184,6 +190,7 @@
     </details>
     <a class="chip soon" href="#soon"><span class="w">Coming soon</span><span class="n">Soon</span></a>
   </div>
+  <p class="told" role="status" aria-live="polite"></p>
 </div>
 <div id="families" class="view">
   <p class="showing"><strong>33 faces and apps, by family.</strong> The newest family first.</p>
@@ -1009,6 +1016,20 @@
       fill(); fit();
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === name)); });
     }
+    // the line under the bar that says what a switch did, for a few seconds
+    var told = document.querySelector(".told"), telling = 0;
+    function tell(name, li) {
+      var words = "Now by " + (name === "kind" ? "kind" : "family") + ".";
+      if (li) {
+        var box = li.closest(".pros") || li.closest("section");
+        words += " " + li.querySelector(".name").firstChild.nodeValue + " is under "
+               + box.querySelector("h2, h3").firstChild.nodeValue.trim() + ".";
+      }
+      told.textContent = words;
+      told.classList.add("on");
+      clearTimeout(telling);
+      telling = setTimeout(function () { told.classList.remove("on"); }, 5000);
+    }
     // A switch by hand. The card being read (the one nearest the top of the screen) stays
     // where it is, the page scrolled to keep it there, and the others move round it; with
     // no card in sight the new list starts from its top.
@@ -1027,12 +1048,15 @@
         show(name);
         var v = document.getElementById(name);
         var to = keep && v.querySelector('li[data-face="' + keep.face + '"]');
-        if (to) window.scrollBy(0, to.getBoundingClientRect().top - keep.top);
-        else {
+        if (to) {
+          window.scrollBy(0, to.getBoundingClientRect().top - keep.top);
+          to.classList.remove("kept"); void to.offsetWidth; to.classList.add("kept");
+        } else {
           var top = v.getBoundingClientRect().top - edge;
           if (top < 0) window.scrollBy(0, top);
         }
         history.replaceState(null, "", "#" + name);
+        tell(name, to);
         return v;
       }
       var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
