@@ -24,7 +24,10 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
          font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  html { scroll-padding-top: 88px; }   /* a card reached by keyboard stays clear of the bar */
   a { color: inherit; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; border-radius: 4px; }
+  .chip:focus-visible, .views button:focus-visible, .menu summary:focus-visible { border-radius: 999px; }
   header, section, footer { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
   header { padding-top: 72px; padding-bottom: 40px; }
   h1 { font-size: clamp(36px, 7vw, 64px); line-height: 1; margin: 0 0 12px; letter-spacing: -0.02em; font-weight: 700; }
@@ -156,7 +159,7 @@
     .teaser { gap: 10px; font-size: 15px; }
     .bar-in { gap: 8px; padding: 8px 12px; }
     .views { padding-right: 8px; }
-    .views button, .chip, .menu summary { font-size: 13px; padding: 4px 10px; }
+    .views button, .chip, .menu summary { font-size: 13px; padding: 8px 11px; }   /* 36 px tall: a thumb's target */
     .chip.soon .w { display: none; }
     .chip.soon .n { display: inline; }
     .menu-list { left: 12px; right: 12px; }
@@ -174,9 +177,10 @@
   <p class="lede">Watch faces and apps for Garmin's round AMOLED watches (fēnix 8 and 9, epix, Forerunner, Venu, vívoactive and more), from Bluffworks LLC.</p>
   <p class="ethos">Every face and app here is free but the three Neon Pro faces, with no ads and nothing collected from you, and the free faces' source is <a href="https://github.com/AllenBW/garmin-widgets">open for anyone to read</a>. The Pros, $2.99 each, put your day on the Neon faces, and thank you to everyone who buys one. Want a face to do something it doesn't? Write to <a href="mailto:bluffworksllc@gmail.com">bluffworksllc@gmail.com</a> and, if it can be done, I'll make it, for you and everyone who has it.</p>
   <p class="how">To get one, tap it: it opens in Garmin's Connect IQ store. Install it from the Connect IQ app on your phone, then choose it on your watch.</p>
-  <nav><a href="https://github.com/AllenBW/garmin-widgets">Source</a><a href="mailto:bluffworksllc@gmail.com">bluffworksllc@gmail.com</a></nav>
+  <nav aria-label="About"><a href="https://github.com/AllenBW/garmin-widgets">Source</a><a href="mailto:bluffworksllc@gmail.com">bluffworksllc@gmail.com</a></nav>
   <a class="teaser" href="#soon"><span class="thumbs"><img src="img/fathom-cover.jpg" alt="" width="44" height="44"><img src="img/ridge-cover.jpg" alt="" width="44" height="44"><img src="img/dune-cover.jpg" alt="" width="44" height="44"><img src="img/contour-cover.jpg" alt="" width="44" height="44"></span><span><strong>Coming soon</strong> Terrain, four free faces of land and water, and something bizarre.</span></a>
 </header>
+<main>
 <div class="bar">
   <div class="bar-in">
     <div class="views" role="group" aria-label="View" hidden>
@@ -243,7 +247,7 @@
             <source srcset="img/signpro-cover.jpg" media="(prefers-reduced-motion: reduce)">
             <img src="img/signpro-cover.png" alt="" width="500" height="500" loading="lazy">
           </picture>
-          <h3 class="name">Neon Sign Pro<span class="price">$2.99</span></h3>
+          <h4 class="name">Neon Sign Pro<span class="price">$2.99</span></h4>
           <p>Neon Sign with six readings of your choosing set round it, each a tube of its own.</p>
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
@@ -254,7 +258,7 @@
             <source srcset="img/edgepro-cover.jpg" media="(prefers-reduced-motion: reduce)">
             <img src="img/edgepro-cover.png" alt="" width="500" height="500" loading="lazy">
           </picture>
-          <h3 class="name">Neon Edge Pro<span class="price">$2.99</span></h3>
+          <h4 class="name">Neon Edge Pro<span class="price">$2.99</span></h4>
           <p>Neon Edge with six readings of your choosing, set into a border round the time.</p>
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
@@ -265,7 +269,7 @@
             <source srcset="img/noirpro-cover.jpg" media="(prefers-reduced-motion: reduce)">
             <img src="img/noirpro-cover.png" alt="" width="500" height="500" loading="lazy">
           </picture>
-          <h3 class="name">Neon Noir Pro<span class="price">$2.99</span></h3>
+          <h4 class="name">Neon Noir Pro<span class="price">$2.99</span></h4>
           <p>Neon Noir with six readings of your choosing, set into the dial&#x27;s border.</p>
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
@@ -971,6 +975,7 @@
     <p class="sub">Everyday things that show what your watch is sensing, and behave the way those things do: things you've never seen on a watch, that you understand at a glance.</p>
   </div>
 </section>
+</main>
 <footer>
   <p>Each face above opens its listing in Garmin's Connect IQ store.</p>
   <p>Questions, requests and problems: <a href="mailto:bluffworksllc@gmail.com">bluffworksllc@gmail.com</a>. Bluffworks LLC.</p>
@@ -1007,6 +1012,9 @@
     }
     list.addEventListener("click", function () { menu.removeAttribute("open"); });
     document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.removeAttribute("open"); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.open) { menu.removeAttribute("open"); menu.querySelector("summary").focus(); }
+    });
     window.addEventListener("resize", fit);
     document.querySelector(".views").hidden = false;
     function show(name) {
