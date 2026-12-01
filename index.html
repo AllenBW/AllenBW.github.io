@@ -105,8 +105,19 @@
           border: 1px solid transparent; white-space: nowrap; }
   .chip:hover { color: var(--ink); }
   .chip.on { color: var(--ink); border-color: var(--line); }
-  .chip.soon { color: var(--glow); border-color: rgba(255, 207, 90, 0.35); flex: none; margin-left: auto; }
-  .chip.soon .n { display: none; }
+  .chip.soon { color: var(--glow); border-color: rgba(255, 207, 90, 0.35); flex: none; }
+  .bar .n { display: none; }   /* the short words a phone's bar has room for */
+  .tail { display: flex; gap: 8px; align-items: center; flex: none; margin-left: auto; }
+  /* The pause button: every moving cover stops (its still picture) or plays, the choice kept
+     in the browser. Not shown where less motion is already asked for: the covers are still. */
+  .motion { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--dim);
+            cursor: pointer; display: grid; place-items: center; padding: 0; }
+  .motion svg { fill: currentColor; }
+  .motion:hover { color: var(--ink); }
+  .motion .i-play, .motion[aria-pressed="true"] .i-pause { display: none; }
+  .motion[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+  .motion[aria-pressed="true"] .i-play { display: block; }
+  @media (prefers-reduced-motion: reduce) { .motion { display: none; } }
   .chip.soon.on { border-color: var(--glow); }
   .teaser { display: flex; align-items: center; gap: 14px; margin-top: 24px; padding: 10px 16px 10px 12px; max-width: 40em;
             border: 1px solid rgba(255, 207, 90, 0.3); border-radius: 14px; text-decoration: none; color: var(--dim);
@@ -160,8 +171,9 @@
     .bar-in { gap: 8px; padding: 8px 12px; }
     .views { padding-right: 8px; }
     .views button, .chip, .menu summary { font-size: 13px; padding: 8px 11px; }   /* 36 px tall: a thumb's target */
-    .chip.soon .w { display: none; }
-    .chip.soon .n { display: inline; }
+    .bar .w { display: none; }
+    .bar .n { display: inline; }
+    .motion { width: 36px; height: 36px; }
     .menu-list { left: 12px; right: 12px; }
     .thumbs img { width: 36px; height: 36px; margin-left: -10px; }
     ul, ul.three { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
@@ -184,15 +196,21 @@
 <div class="bar">
   <div class="bar-in">
     <div class="views" role="group" aria-label="View" hidden>
-      <button type="button" data-view="families" aria-pressed="true">By family</button>
-      <button type="button" data-view="kind" aria-pressed="false">By kind</button>
+      <button type="button" data-view="families" aria-pressed="true"><span class="w">By family</span><span class="n">Family</span></button>
+      <button type="button" data-view="kind" aria-pressed="false"><span class="w">By kind</span><span class="n">Kind</span></button>
     </div>
     <nav class="chips" aria-label="Sections"><a class="chip" data-for="families" data-title="Neon" data-count="6" href="#family-neon">Neon</a><a class="chip" data-for="families" data-title="The whole face" data-count="6" href="#family-whole">Whole face</a><a class="chip" data-for="families" data-title="The time is the picture" data-count="4" href="#family-picture">Time as picture</a><a class="chip" data-for="families" data-title="Sun and sky" data-count="5" href="#family-sky">Sun and sky</a><a class="chip" data-for="families" data-title="Every day" data-count="5" href="#family-everyday">Every day</a><a class="chip" data-for="families" data-title="Made for one job" data-count="7" href="#family-jobs">One job</a><a class="chip" data-for="kind" data-title="Pro faces" data-count="3" href="#pro">Pro faces</a><a class="chip" data-for="kind" data-title="Watch faces" data-count="22" href="#face">Watch faces</a><a class="chip" data-for="kind" data-title="Glances and apps" data-count="8" href="#app">Glances and apps</a></nav>
     <details class="menu">
       <summary><span class="menu-now">Jump to</span></summary>
       <div class="menu-list"></div>
     </details>
-    <a class="chip soon" href="#soon"><span class="w">Coming soon</span><span class="n">Soon</span></a>
+    <div class="tail">
+      <button type="button" class="motion" aria-pressed="false" aria-label="Pause the moving pictures" title="Pause the moving pictures" hidden>
+        <svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="2.5" width="3.4" height="11" rx="1"/><rect x="9.6" y="2.5" width="3.4" height="11" rx="1"/></svg>
+        <svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5z"/></svg>
+      </button>
+      <a class="chip soon" href="#soon"><span class="w">Coming soon</span><span class="n">Soon</span></a>
+    </div>
   </div>
   <p class="told" role="status" aria-live="polite"></p>
 </div>
@@ -207,7 +225,7 @@
         <a href="https://apps.garmin.com/apps/549071dd-005d-4d20-8505-b4926b390ae8">
           <picture>
             <source srcset="img/sign-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/sign-cover.png" alt="" width="500" height="500" loading="eager" fetchpriority="high">
+            <img src="img/sign-cover.png" data-moving="img/sign-cover.png" data-still="img/sign-cover.jpg" alt="" width="500" height="500" loading="eager" fetchpriority="high">
           </picture>
           <h3 class="name">Neon Sign</h3>
           <p>The time as a neon sign on a black wall: each numeral bent from one glass tube, the hours over the minutes…</p>
@@ -218,7 +236,7 @@
         <a href="https://apps.garmin.com/apps/dc81e858-10b9-46a6-8a01-0c01572033f0">
           <picture>
             <source srcset="img/edge-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/edge-cover.png" alt="" width="500" height="500" loading="eager" fetchpriority="high">
+            <img src="img/edge-cover.png" data-moving="img/edge-cover.png" data-still="img/edge-cover.jpg" alt="" width="500" height="500" loading="eager" fetchpriority="high">
           </picture>
           <h3 class="name">Neon Edge</h3>
           <p>The time in neon, and the numbers themselves left dark: only their edges are lit.</p>
@@ -229,7 +247,7 @@
         <a href="https://apps.garmin.com/apps/e463d238-7076-4949-9756-d3f59285d203">
           <picture>
             <source srcset="img/noir-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/noir-cover.png" alt="" width="500" height="500" loading="eager" fetchpriority="high">
+            <img src="img/noir-cover.png" data-moving="img/noir-cover.png" data-still="img/noir-cover.jpg" alt="" width="500" height="500" loading="eager" fetchpriority="high">
           </picture>
           <h3 class="name">Neon Noir</h3>
           <p>An analog dial in neon on black. The hands are loops of glowing tube, the hour hand short and the minute hand long…</p>
@@ -245,7 +263,7 @@
         <a href="https://apps.garmin.com/apps/b770631d-419e-4815-87cf-fe3a25656fe4">
           <picture>
             <source srcset="img/signpro-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/signpro-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/signpro-cover.png" data-moving="img/signpro-cover.png" data-still="img/signpro-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h4 class="name">Neon Sign Pro<span class="price">$2.99</span></h4>
           <p>Neon Sign with six readings of your choosing set round it, each a tube of its own.</p>
@@ -256,7 +274,7 @@
         <a href="https://apps.garmin.com/apps/53458f16-a5db-4ac1-bd62-847a1233d8a7">
           <picture>
             <source srcset="img/edgepro-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/edgepro-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/edgepro-cover.png" data-moving="img/edgepro-cover.png" data-still="img/edgepro-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h4 class="name">Neon Edge Pro<span class="price">$2.99</span></h4>
           <p>Neon Edge with six readings of your choosing, set into a border round the time.</p>
@@ -267,7 +285,7 @@
         <a href="https://apps.garmin.com/apps/2d9d5021-afc8-4066-b1f7-5d32e1b3f867">
           <picture>
             <source srcset="img/noirpro-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/noirpro-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/noirpro-cover.png" data-moving="img/noirpro-cover.png" data-still="img/noirpro-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h4 class="name">Neon Noir Pro<span class="price">$2.99</span></h4>
           <p>Neon Noir with six readings of your choosing, set into the dial&#x27;s border.</p>
@@ -286,7 +304,7 @@
         <a href="https://apps.garmin.com/apps/48a46227-9510-4bc0-8c0c-e37f52a86181">
           <picture>
             <source srcset="img/blocks-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/blocks-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/blocks-cover.png" data-moving="img/blocks-cover.png" data-still="img/blocks-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Blocks</h3>
           <p>The whole screen in numbers, with no labels: the hours large in the upper left and the minutes in the lower right…</p>
@@ -297,7 +315,7 @@
         <a href="https://apps.garmin.com/apps/d55670f3-8cf8-4ebf-9999-90a12664d0ce">
           <picture>
             <source srcset="img/wall-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/wall-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/wall-cover.png" data-moving="img/wall-cover.png" data-still="img/wall-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Wall</h3>
           <p>A wall of small digits, all taken from your readings, with the time as large as the screen made of the brightest of them.</p>
@@ -308,7 +326,7 @@
         <a href="https://apps.garmin.com/apps/0af0769d-af13-4187-9c5c-88439a84c033">
           <picture>
             <source srcset="img/lockup-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/lockup-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/lockup-cover.png" data-moving="img/lockup-cover.png" data-still="img/lockup-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Lockup</h3>
           <p>Rows of numbers stacked like a wood-type poster, reaching the edge of the screen all the way round…</p>
@@ -319,7 +337,7 @@
         <a href="https://apps.garmin.com/apps/d14f2c95-1ad6-454e-9636-d297ec1781d6">
           <picture>
             <source srcset="img/ticker-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/ticker-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/ticker-cover.png" data-moving="img/ticker-cover.png" data-still="img/ticker-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Ticker</h3>
           <p>The time as a tape of minutes across the middle, in block numerals, with the minute before it just showing at the edge.</p>
@@ -330,7 +348,7 @@
         <a href="https://apps.garmin.com/apps/94483fa6-207f-4439-b714-a4d1c7fa97c0">
           <picture>
             <source srcset="img/shuttle-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/shuttle-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/shuttle-cover.png" data-moving="img/shuttle-cover.png" data-still="img/shuttle-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Shuttle</h3>
           <p>Lockup&#x27;s rows of numbers, where only the digits that changed since you last looked slide sideways into place.</p>
@@ -341,7 +359,7 @@
         <a href="https://apps.garmin.com/apps/7d97715c-2e87-4cb6-acc7-db551a73dcfc">
           <picture>
             <source srcset="img/orb-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/orb-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/orb-cover.png" data-moving="img/orb-cover.png" data-still="img/orb-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Orb</h3>
           <p>Rows of numbers printed round a globe, crowding and dimming toward its edge.</p>
@@ -359,7 +377,7 @@
         <a href="https://apps.garmin.com/apps/744760ba-2ee2-4c0d-ada9-12a7e502f9b6">
           <picture>
             <source srcset="img/vessel-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/vessel-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/vessel-cover.png" data-moving="img/vessel-cover.png" data-still="img/vessel-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Vessel</h3>
           <p>The time as two glasses that fill to your readings…</p>
@@ -370,7 +388,7 @@
         <a href="https://apps.garmin.com/apps/491cc91a-09e1-4fd9-b7f5-8dcc6eff0614">
           <picture>
             <source srcset="img/inscription-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/inscription-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/inscription-cover.png" data-moving="img/inscription-cover.png" data-still="img/inscription-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Inscription</h3>
           <p>A coin: the time struck large in the middle, the date and five readings set round the rim in capitals inside a beaded edge: the weather…</p>
@@ -381,7 +399,7 @@
         <a href="https://apps.garmin.com/apps/0b67fd07-dbf4-4bc6-974b-344c4d78593a">
           <picture>
             <source srcset="img/overlap-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/overlap-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/overlap-cover.png" data-moving="img/overlap-cover.png" data-still="img/overlap-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Overlap</h3>
           <p>A poster for your wrist: the hours enormous and quiet, cropped by the edge of the screen and tinted by your accent…</p>
@@ -392,7 +410,7 @@
         <a href="https://apps.garmin.com/apps/62844ea6-22aa-4bd7-9d01-4dfb8e048750">
           <picture>
             <source srcset="img/clack-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/clack-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/clack-cover.png" data-moving="img/clack-cover.png" data-still="img/clack-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Clack</h3>
           <p>A split-flap clock with no case: four leaves, one to a digit, dark plastic split by the slot with the pivot pins at its ends…</p>
@@ -457,7 +475,7 @@
         <a href="https://apps.garmin.com/apps/482f6139-7e6d-432c-b448-762fa167a467">
           <picture>
             <source srcset="img/field-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/field-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/field-cover.png" data-moving="img/field-cover.png" data-still="img/field-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Field</h3>
           <p>An everyday face: the time large and legible, a 24-hour daylight ring (or steps, or battery)…</p>
@@ -476,7 +494,7 @@
         <a href="https://apps.garmin.com/apps/b19aa78e-870c-4bdd-8060-1d9b9e0e6279">
           <picture>
             <source srcset="img/strata-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/strata-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/strata-cover.png" data-moving="img/strata-cover.png" data-still="img/strata-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Strata</h3>
           <p>The day&#x27;s readings set into a field of soil layers that part round each one like water round a stone.</p>
@@ -487,7 +505,7 @@
         <a href="https://apps.garmin.com/apps/607da8f9-d15c-4116-982d-faa381de3d5f">
           <picture>
             <source srcset="img/rings-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/rings-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/rings-cover.png" data-moving="img/rings-cover.png" data-still="img/rings-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Rings</h3>
           <p>Three goal rings open to the right (steps, floors and Body Battery) with their numbers written along the curves…</p>
@@ -513,7 +531,7 @@
         <a href="https://apps.garmin.com/apps/2b0600c0-1bcd-41db-b00b-1181a7407c1d">
           <picture>
             <source srcset="img/battery-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/battery-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/battery-cover.png" data-moving="img/battery-cover.png" data-still="img/battery-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Battery Planner</h3>
           <p>Tells you when to charge, and how long the charge will take.</p>
@@ -532,7 +550,7 @@
         <a href="https://apps.garmin.com/apps/f638472c-694c-42fd-8d16-d51708d7640d">
           <picture>
             <source srcset="img/tally-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/tally-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/tally-cover.png" data-moving="img/tally-cover.png" data-still="img/tally-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Tally</h3>
           <p>Buttons you make, one tap to log, and the pattern they draw.</p>
@@ -543,7 +561,7 @@
         <a href="https://apps.garmin.com/apps/a5da0e99-f413-4173-8cb2-54e90a7ab815">
           <picture>
             <source srcset="img/sauna-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/sauna-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/sauna-cover.png" data-moving="img/sauna-cover.png" data-still="img/sauna-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Sauna and Steam</h3>
           <p>Times a sauna or steam-room visit round by round.</p>
@@ -554,7 +572,7 @@
         <a href="https://apps.garmin.com/apps/23ceaee4-4ad6-4107-85dd-09e0e8deada4">
           <picture>
             <source srcset="img/stretch-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/stretch-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/stretch-cover.png" data-moving="img/stretch-cover.png" data-still="img/stretch-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Stretching God</h3>
           <p>Guided stretching with a coach on your wrist.</p>
@@ -591,7 +609,7 @@
         <a href="https://apps.garmin.com/apps/b770631d-419e-4815-87cf-fe3a25656fe4">
           <picture>
             <source srcset="img/signpro-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/signpro-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/signpro-cover.png" data-moving="img/signpro-cover.png" data-still="img/signpro-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Neon Sign Pro<span class="price">$2.99</span></h3>
           <p>Neon Sign with six readings of your choosing set round it, each a tube of its own.</p>
@@ -602,7 +620,7 @@
         <a href="https://apps.garmin.com/apps/53458f16-a5db-4ac1-bd62-847a1233d8a7">
           <picture>
             <source srcset="img/edgepro-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/edgepro-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/edgepro-cover.png" data-moving="img/edgepro-cover.png" data-still="img/edgepro-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Neon Edge Pro<span class="price">$2.99</span></h3>
           <p>Neon Edge with six readings of your choosing, set into a border round the time.</p>
@@ -613,7 +631,7 @@
         <a href="https://apps.garmin.com/apps/2d9d5021-afc8-4066-b1f7-5d32e1b3f867">
           <picture>
             <source srcset="img/noirpro-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/noirpro-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/noirpro-cover.png" data-moving="img/noirpro-cover.png" data-still="img/noirpro-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Neon Noir Pro<span class="price">$2.99</span></h3>
           <p>Neon Noir with six readings of your choosing, set into the dial&#x27;s border.</p>
@@ -630,7 +648,7 @@
         <a href="https://apps.garmin.com/apps/549071dd-005d-4d20-8505-b4926b390ae8">
           <picture>
             <source srcset="img/sign-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/sign-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/sign-cover.png" data-moving="img/sign-cover.png" data-still="img/sign-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Neon Sign</h3>
           <p>The time as a neon sign on a black wall: each numeral bent from one glass tube, the hours over the minutes…</p>
@@ -641,7 +659,7 @@
         <a href="https://apps.garmin.com/apps/dc81e858-10b9-46a6-8a01-0c01572033f0">
           <picture>
             <source srcset="img/edge-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/edge-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/edge-cover.png" data-moving="img/edge-cover.png" data-still="img/edge-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Neon Edge</h3>
           <p>The time in neon, and the numbers themselves left dark: only their edges are lit.</p>
@@ -652,7 +670,7 @@
         <a href="https://apps.garmin.com/apps/e463d238-7076-4949-9756-d3f59285d203">
           <picture>
             <source srcset="img/noir-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/noir-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/noir-cover.png" data-moving="img/noir-cover.png" data-still="img/noir-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Neon Noir</h3>
           <p>An analog dial in neon on black. The hands are loops of glowing tube, the hour hand short and the minute hand long…</p>
@@ -663,7 +681,7 @@
         <a href="https://apps.garmin.com/apps/d14f2c95-1ad6-454e-9636-d297ec1781d6">
           <picture>
             <source srcset="img/ticker-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/ticker-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/ticker-cover.png" data-moving="img/ticker-cover.png" data-still="img/ticker-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Ticker</h3>
           <p>The time as a tape of minutes across the middle, in block numerals, with the minute before it just showing at the edge.</p>
@@ -674,7 +692,7 @@
         <a href="https://apps.garmin.com/apps/94483fa6-207f-4439-b714-a4d1c7fa97c0">
           <picture>
             <source srcset="img/shuttle-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/shuttle-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/shuttle-cover.png" data-moving="img/shuttle-cover.png" data-still="img/shuttle-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Shuttle</h3>
           <p>Lockup&#x27;s rows of numbers, where only the digits that changed since you last looked slide sideways into place.</p>
@@ -685,7 +703,7 @@
         <a href="https://apps.garmin.com/apps/7d97715c-2e87-4cb6-acc7-db551a73dcfc">
           <picture>
             <source srcset="img/orb-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/orb-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/orb-cover.png" data-moving="img/orb-cover.png" data-still="img/orb-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Orb</h3>
           <p>Rows of numbers printed round a globe, crowding and dimming toward its edge.</p>
@@ -696,7 +714,7 @@
         <a href="https://apps.garmin.com/apps/48a46227-9510-4bc0-8c0c-e37f52a86181">
           <picture>
             <source srcset="img/blocks-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/blocks-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/blocks-cover.png" data-moving="img/blocks-cover.png" data-still="img/blocks-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Blocks</h3>
           <p>The whole screen in numbers, with no labels: the hours large in the upper left and the minutes in the lower right…</p>
@@ -707,7 +725,7 @@
         <a href="https://apps.garmin.com/apps/d55670f3-8cf8-4ebf-9999-90a12664d0ce">
           <picture>
             <source srcset="img/wall-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/wall-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/wall-cover.png" data-moving="img/wall-cover.png" data-still="img/wall-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Wall</h3>
           <p>A wall of small digits, all taken from your readings, with the time as large as the screen made of the brightest of them.</p>
@@ -718,7 +736,7 @@
         <a href="https://apps.garmin.com/apps/0af0769d-af13-4187-9c5c-88439a84c033">
           <picture>
             <source srcset="img/lockup-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/lockup-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/lockup-cover.png" data-moving="img/lockup-cover.png" data-still="img/lockup-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Lockup</h3>
           <p>Rows of numbers stacked like a wood-type poster, reaching the edge of the screen all the way round…</p>
@@ -729,7 +747,7 @@
         <a href="https://apps.garmin.com/apps/62844ea6-22aa-4bd7-9d01-4dfb8e048750">
           <picture>
             <source srcset="img/clack-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/clack-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/clack-cover.png" data-moving="img/clack-cover.png" data-still="img/clack-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Clack</h3>
           <p>A split-flap clock with no case: four leaves, one to a digit, dark plastic split by the slot with the pivot pins at its ends…</p>
@@ -748,7 +766,7 @@
         <a href="https://apps.garmin.com/apps/744760ba-2ee2-4c0d-ada9-12a7e502f9b6">
           <picture>
             <source srcset="img/vessel-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/vessel-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/vessel-cover.png" data-moving="img/vessel-cover.png" data-still="img/vessel-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Vessel</h3>
           <p>The time as two glasses that fill to your readings…</p>
@@ -759,7 +777,7 @@
         <a href="https://apps.garmin.com/apps/491cc91a-09e1-4fd9-b7f5-8dcc6eff0614">
           <picture>
             <source srcset="img/inscription-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/inscription-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/inscription-cover.png" data-moving="img/inscription-cover.png" data-still="img/inscription-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Inscription</h3>
           <p>A coin: the time struck large in the middle, the date and five readings set round the rim in capitals inside a beaded edge: the weather…</p>
@@ -770,7 +788,7 @@
         <a href="https://apps.garmin.com/apps/0b67fd07-dbf4-4bc6-974b-344c4d78593a">
           <picture>
             <source srcset="img/overlap-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/overlap-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/overlap-cover.png" data-moving="img/overlap-cover.png" data-still="img/overlap-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Overlap</h3>
           <p>A poster for your wrist: the hours enormous and quiet, cropped by the edge of the screen and tinted by your accent…</p>
@@ -781,7 +799,7 @@
         <a href="https://apps.garmin.com/apps/482f6139-7e6d-432c-b448-762fa167a467">
           <picture>
             <source srcset="img/field-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/field-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/field-cover.png" data-moving="img/field-cover.png" data-still="img/field-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Field</h3>
           <p>An everyday face: the time large and legible, a 24-hour daylight ring (or steps, or battery)…</p>
@@ -792,7 +810,7 @@
         <a href="https://apps.garmin.com/apps/b19aa78e-870c-4bdd-8060-1d9b9e0e6279">
           <picture>
             <source srcset="img/strata-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/strata-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/strata-cover.png" data-moving="img/strata-cover.png" data-still="img/strata-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Strata</h3>
           <p>The day&#x27;s readings set into a field of soil layers that part round each one like water round a stone.</p>
@@ -803,7 +821,7 @@
         <a href="https://apps.garmin.com/apps/607da8f9-d15c-4116-982d-faa381de3d5f">
           <picture>
             <source srcset="img/rings-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/rings-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/rings-cover.png" data-moving="img/rings-cover.png" data-still="img/rings-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Rings</h3>
           <p>Three goal rings open to the right (steps, floors and Body Battery) with their numbers written along the curves…</p>
@@ -868,7 +886,7 @@
         <a href="https://apps.garmin.com/apps/2b0600c0-1bcd-41db-b00b-1181a7407c1d">
           <picture>
             <source srcset="img/battery-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/battery-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/battery-cover.png" data-moving="img/battery-cover.png" data-still="img/battery-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Battery Planner</h3>
           <p>Tells you when to charge, and how long the charge will take.</p>
@@ -879,7 +897,7 @@
         <a href="https://apps.garmin.com/apps/f638472c-694c-42fd-8d16-d51708d7640d">
           <picture>
             <source srcset="img/tally-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/tally-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/tally-cover.png" data-moving="img/tally-cover.png" data-still="img/tally-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Tally</h3>
           <p>Buttons you make, one tap to log, and the pattern they draw.</p>
@@ -898,7 +916,7 @@
         <a href="https://apps.garmin.com/apps/23ceaee4-4ad6-4107-85dd-09e0e8deada4">
           <picture>
             <source srcset="img/stretch-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/stretch-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/stretch-cover.png" data-moving="img/stretch-cover.png" data-still="img/stretch-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Stretching God</h3>
           <p>Guided stretching with a coach on your wrist.</p>
@@ -909,7 +927,7 @@
         <a href="https://apps.garmin.com/apps/a5da0e99-f413-4173-8cb2-54e90a7ab815">
           <picture>
             <source srcset="img/sauna-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/sauna-cover.png" alt="" width="500" height="500" loading="lazy">
+            <img src="img/sauna-cover.png" data-moving="img/sauna-cover.png" data-still="img/sauna-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Sauna and Steam</h3>
           <p>Times a sauna or steam-room visit round by round.</p>
@@ -1023,6 +1041,24 @@
       chips.forEach(function (c) { if (c.dataset.for) c.hidden = c.dataset.for !== name; });
       fill(); fit();
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === name)); });
+    }
+    // the pause button: every moving cover to its still picture, or back, and the choice kept
+    var motion = document.querySelector(".motion"), movers = document.querySelectorAll("img[data-still]");
+    function still(off, save) {
+      movers.forEach(function (i) {
+        var want = off ? i.dataset.still : i.dataset.moving;
+        if (i.getAttribute("src") !== want) i.setAttribute("src", want);
+      });
+      motion.setAttribute("aria-pressed", String(off));
+      motion.title = off ? "Play the moving pictures" : "Pause the moving pictures";
+      if (save) try { localStorage.setItem("motion", off ? "off" : "on"); } catch (e) {}
+    }
+    if (movers.length) {
+      var was = null;
+      try { was = localStorage.getItem("motion"); } catch (e) {}
+      motion.hidden = false;
+      still(was === "off");
+      motion.addEventListener("click", function () { still(motion.getAttribute("aria-pressed") !== "true", true); });
     }
     // the line under the bar that says what a switch did, for a few seconds
     var told = document.querySelector(".told"), telling = 0;
