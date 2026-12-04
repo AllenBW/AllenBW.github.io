@@ -190,7 +190,7 @@
   <p class="ethos">Every face and app here is free but the three Neon Pro faces, with no ads and nothing collected from you, and the free faces' source is <a href="https://github.com/AllenBW/garmin-widgets">open for anyone to read</a>. The Pros, $2.99 each, put your day on the Neon faces, and thank you to everyone who buys one. Want a face to do something it doesn't? Write to <a href="mailto:bluffworksllc@gmail.com">bluffworksllc@gmail.com</a> and, if it can be done, I'll make it, for you and everyone who has it.</p>
   <p class="how">To get one, tap it: it opens in Garmin's Connect IQ store. Install it from the Connect IQ app on your phone, then choose it on your watch.</p>
   <nav aria-label="About"><a href="https://github.com/AllenBW/garmin-widgets">Source</a><a href="mailto:bluffworksllc@gmail.com">bluffworksllc@gmail.com</a></nav>
-  <a class="teaser" href="#soon"><span class="thumbs"><img src="img/fathom-cover.jpg" alt="" width="44" height="44"><img src="img/ridge-cover.jpg" alt="" width="44" height="44"><img src="img/contour-cover.jpg" alt="" width="44" height="44"></span><span><strong>Coming soon</strong> Terrain, three free faces of land and water, and something bizarre.</span></a>
+  <a class="teaser" href="#soon"><span class="thumbs"></span><span><strong>Coming soon</strong> Something bizarre.</span></a>
 </header>
 <main>
 <div class="bar">
@@ -199,7 +199,7 @@
       <button type="button" data-view="families" aria-pressed="true"><span class="w">By family</span><span class="n">Family</span></button>
       <button type="button" data-view="kind" aria-pressed="false"><span class="w">By kind</span><span class="n">Kind</span></button>
     </div>
-    <nav class="chips" aria-label="Sections"><a class="chip" data-for="families" data-title="Neon" data-count="6" href="#family-neon">Neon</a><a class="chip" data-for="families" data-title="The whole face" data-count="6" href="#family-whole">Whole face</a><a class="chip" data-for="families" data-title="The time is the picture" data-count="4" href="#family-picture">Time as picture</a><a class="chip" data-for="families" data-title="Sun and sky" data-count="5" href="#family-sky">Sun and sky</a><a class="chip" data-for="families" data-title="Every day" data-count="5" href="#family-everyday">Every day</a><a class="chip" data-for="families" data-title="Made for one job" data-count="7" href="#family-jobs">One job</a><a class="chip" data-for="kind" data-title="Pro faces" data-count="3" href="#pro">Pro faces</a><a class="chip" data-for="kind" data-title="Watch faces" data-count="22" href="#face">Watch faces</a><a class="chip" data-for="kind" data-title="Glances and apps" data-count="8" href="#app">Glances and apps</a></nav>
+    <nav class="chips" aria-label="Sections"><a class="chip" data-for="families" data-title="Terrain" data-count="3" href="#family-terrain">Terrain</a><a class="chip" data-for="families" data-title="Neon" data-count="6" href="#family-neon">Neon</a><a class="chip" data-for="families" data-title="The whole face" data-count="6" href="#family-whole">Whole face</a><a class="chip" data-for="families" data-title="The time is the picture" data-count="4" href="#family-picture">Time as picture</a><a class="chip" data-for="families" data-title="Sun and sky" data-count="5" href="#family-sky">Sun and sky</a><a class="chip" data-for="families" data-title="Every day" data-count="5" href="#family-everyday">Every day</a><a class="chip" data-for="families" data-title="Made for one job" data-count="7" href="#family-jobs">One job</a><a class="chip" data-for="kind" data-title="Pro faces" data-count="3" href="#pro">Pro faces</a><a class="chip" data-for="kind" data-title="Watch faces" data-count="25" href="#face">Watch faces</a><a class="chip" data-for="kind" data-title="Glances and apps" data-count="8" href="#app">Glances and apps</a></nav>
     <details class="menu">
       <summary><span class="menu-now">Jump to</span></summary>
       <div class="menu-list"></div>
@@ -215,9 +215,40 @@
   <p class="told" role="status" aria-live="polite"></p>
 </div>
 <div id="families" class="view">
-  <p class="showing"><strong>33 faces and apps, by family.</strong> The newest family first.</p>
-  <section id="family-neon" class="card featured">
-    <p class="when">Newest · November 2026</p>
+  <p class="showing"><strong>36 faces and apps, by family.</strong> The newest family first.</p>
+  <section id="family-terrain" class="card featured">
+    <p class="when">Newest · December 2026</p>
+    <h2>Terrain</h2>
+    <p class="sub">Land and water: the sea, a line of ridges and a topographic map, each lit by the Sun where it really is in your sky, and by the Moon at night. Three faces, all free.</p>
+    <ul class="three">
+      <li id="face-fathom" data-face="fathom">
+        <a href="https://apps.garmin.com/apps/5d1c9299-4798-4379-bf92-77116c66c455">
+          <img src="img/fathom-cover.jpg" alt="" width="500" height="500" loading="eager" fetchpriority="high">
+          <h3 class="name">Fathom</h3>
+          <p>The time under the sea, with the real Sun&#x27;s light coming down through the water.</p>
+          <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      <li id="face-ridge" data-face="ridge">
+        <a href="https://apps.garmin.com/apps/fa332057-88d4-45e1-b217-f9e73f958d5f">
+          <img src="img/ridge-cover.jpg" alt="" width="500" height="500" loading="eager" fetchpriority="high">
+          <h3 class="name">Ridge</h3>
+          <p>The Sun where it really is in your sky, over the mountain you climbed today, in a land that takes the colours of the hour.</p>
+          <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      <li id="face-contour" data-face="contour">
+        <a href="https://apps.garmin.com/apps/f475bc53-22bf-4616-8952-4123d003b7d3">
+          <img src="img/contour-cover.jpg" alt="" width="500" height="500" loading="eager" fetchpriority="high">
+          <h3 class="name">Contour</h3>
+          <p>The time as high ground on a topographic map, lit from where the Sun really is.</p>
+          <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section id="family-neon" class="card">
+    <p class="when">November 2026</p>
     <h2>Neon</h2>
     <p class="sub">Every colour a tube a sign shop can bend, glowing on black. Three free faces, then a Pro of each with six readings of your choosing bent into its border: $2.99, once, through Garmin's store.</p>
     <ul class="three">
@@ -225,7 +256,7 @@
         <a href="https://apps.garmin.com/apps/549071dd-005d-4d20-8505-b4926b390ae8">
           <picture>
             <source srcset="img/sign-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/sign-cover.png" data-moving="img/sign-cover.png" data-still="img/sign-cover.jpg" alt="" width="500" height="500" loading="eager" fetchpriority="high">
+            <img src="img/sign-cover.png" data-moving="img/sign-cover.png" data-still="img/sign-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Neon Sign</h3>
           <p>The time as a neon sign on a black wall: each numeral bent from one glass tube, the hours over the minutes…</p>
@@ -236,7 +267,7 @@
         <a href="https://apps.garmin.com/apps/dc81e858-10b9-46a6-8a01-0c01572033f0">
           <picture>
             <source srcset="img/edge-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/edge-cover.png" data-moving="img/edge-cover.png" data-still="img/edge-cover.jpg" alt="" width="500" height="500" loading="eager" fetchpriority="high">
+            <img src="img/edge-cover.png" data-moving="img/edge-cover.png" data-still="img/edge-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Neon Edge</h3>
           <p>The time in neon, and the numbers themselves left dark: only their edges are lit.</p>
@@ -247,7 +278,7 @@
         <a href="https://apps.garmin.com/apps/e463d238-7076-4949-9756-d3f59285d203">
           <picture>
             <source srcset="img/noir-cover.jpg" media="(prefers-reduced-motion: reduce)">
-            <img src="img/noir-cover.png" data-moving="img/noir-cover.png" data-still="img/noir-cover.jpg" alt="" width="500" height="500" loading="eager" fetchpriority="high">
+            <img src="img/noir-cover.png" data-moving="img/noir-cover.png" data-still="img/noir-cover.jpg" alt="" width="500" height="500" loading="lazy">
           </picture>
           <h3 class="name">Neon Noir</h3>
           <p>An analog dial in neon on black. The hands are loops of glowing tube, the hour hand short and the minute hand long…</p>
@@ -597,10 +628,10 @@
       </li>
     </ul>
   </section>
-  <p class="end">That's all 33.</p>
+  <p class="end">That's all 36.</p>
 </div>
 <div id="kind" class="view">
-  <p class="showing"><strong>The same 33, by kind.</strong> Pro faces, watch faces, then glances and apps; the newest first in each.</p>
+  <p class="showing"><strong>The same 36, by kind.</strong> Pro faces, watch faces, then glances and apps; the newest first in each.</p>
   <section id="pro" class="card">
     <h2>Pro faces</h2>
     <p class="sub">Neon with your day on it: six readings you choose, in tube. $2.99 each, once.</p>
@@ -643,7 +674,31 @@
   <section id="face" class="card">
     <h2>Watch faces</h2>
     <p class="sub">Free, with no ads and nothing collected.</p>
-    <ul>
+    <ul class="three">
+      <li data-face="fathom">
+        <a href="https://apps.garmin.com/apps/5d1c9299-4798-4379-bf92-77116c66c455">
+          <img src="img/fathom-cover.jpg" alt="" width="500" height="500" loading="lazy">
+          <h3 class="name">Fathom</h3>
+          <p>The time under the sea, with the real Sun&#x27;s light coming down through the water.</p>
+          <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      <li data-face="ridge">
+        <a href="https://apps.garmin.com/apps/fa332057-88d4-45e1-b217-f9e73f958d5f">
+          <img src="img/ridge-cover.jpg" alt="" width="500" height="500" loading="lazy">
+          <h3 class="name">Ridge</h3>
+          <p>The Sun where it really is in your sky, over the mountain you climbed today, in a land that takes the colours of the hour.</p>
+          <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      <li data-face="contour">
+        <a href="https://apps.garmin.com/apps/f475bc53-22bf-4616-8952-4123d003b7d3">
+          <img src="img/contour-cover.jpg" alt="" width="500" height="500" loading="lazy">
+          <h3 class="name">Contour</h3>
+          <p>The time as high ground on a topographic map, lit from where the Sun really is.</p>
+          <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
       <li data-face="neon-sign">
         <a href="https://apps.garmin.com/apps/549071dd-005d-4d20-8505-b4926b390ae8">
           <picture>
@@ -952,36 +1007,12 @@
       </li>
     </ul>
   </section>
-  <p class="end">That's all 33.</p>
+  <p class="end">That's all 36.</p>
 </div>
 <p class="apart"><span>Not out yet</span></p>
 <section id="soon" class="card">
   <h2>Coming soon</h2>
   <p class="sub">What's being made now.</p>
-  <div id="soon-terrain" class="series">
-    <h3>Terrain</h3>
-    <p class="sub">Land and water: the sea, a line of ridges and a topographic map, each lit by the Sun where it really is in your sky. Three faces, all free.</p>
-    <ul class="three">
-      <li>
-        <img src="img/fathom-cover.jpg" alt="" width="500" height="500" loading="lazy">
-        <h4 class="name">Fathom</h4>
-        <p>The time under the sea, with the real Sun&#x27;s light coming down through the water.</p>
-        <span class="go">Coming soon</span>
-      </li>
-      <li>
-        <img src="img/ridge-cover.jpg" alt="" width="500" height="500" loading="lazy">
-        <h4 class="name">Ridge</h4>
-        <p>The Sun where it really is in your sky, over the mountain you climbed today, in a land that takes the colours of the hour.</p>
-        <span class="go">Coming soon</span>
-      </li>
-      <li>
-        <img src="img/contour-cover.jpg" alt="" width="500" height="500" loading="lazy">
-        <h4 class="name">Contour</h4>
-        <p>The time as high ground on a topographic map, lit from where the Sun really is.</p>
-        <span class="go">Coming soon</span>
-      </li>
-    </ul>
-  </div>
   <div id="soon-bizarre" class="series">
     <h3>Bizarre <span class="note">working title</span></h3>
     <p class="sub">Everyday things that show what your watch is sensing, and behave the way those things do: things you've never seen on a watch, that you understand at a glance.</p>
