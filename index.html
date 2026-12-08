@@ -199,7 +199,7 @@
       <button type="button" data-view="families" aria-pressed="true"><span class="w">By family</span><span class="n">Family</span></button>
       <button type="button" data-view="kind" aria-pressed="false"><span class="w">By kind</span><span class="n">Kind</span></button>
     </div>
-    <nav class="chips" aria-label="Sections"><a class="chip" data-for="families" data-title="Terrain" data-count="3" href="#family-terrain">Terrain</a><a class="chip" data-for="families" data-title="Neon" data-count="6" href="#family-neon">Neon</a><a class="chip" data-for="families" data-title="The whole face" data-count="6" href="#family-whole">Whole face</a><a class="chip" data-for="families" data-title="The time is the picture" data-count="4" href="#family-picture">Time as picture</a><a class="chip" data-for="families" data-title="Sun and sky" data-count="5" href="#family-sky">Sun and sky</a><a class="chip" data-for="families" data-title="Every day" data-count="5" href="#family-everyday">Every day</a><a class="chip" data-for="families" data-title="Made for one job" data-count="7" href="#family-jobs">One job</a><a class="chip" data-for="kind" data-title="Pro faces" data-count="3" href="#pro">Pro faces</a><a class="chip" data-for="kind" data-title="Watch faces" data-count="25" href="#face">Watch faces</a><a class="chip" data-for="kind" data-title="Glances and apps" data-count="8" href="#app">Glances and apps</a></nav>
+    <nav class="chips" aria-label="Sections"><a class="chip" data-for="families" data-title="Terrain" data-count="3" href="#family-terrain">Terrain</a><a class="chip" data-for="families" data-title="Neon" data-count="6" href="#family-neon">Neon</a><a class="chip" data-for="families" data-title="The whole face" data-count="6" href="#family-whole">Whole face</a><a class="chip" data-for="families" data-title="The time is the picture" data-count="4" href="#family-picture">Time as picture</a><a class="chip" data-for="families" data-title="Sun and sky" data-count="5" href="#family-sky">Sun and sky</a><a class="chip" data-for="families" data-title="Every day" data-count="5" href="#family-everyday">Every day</a><a class="chip" data-for="families" data-title="Made for one job" data-count="8" href="#family-jobs">One job</a><a class="chip" data-for="kind" data-title="Pro faces" data-count="3" href="#pro">Pro faces</a><a class="chip" data-for="kind" data-title="Watch faces" data-count="25" href="#face">Watch faces</a><a class="chip" data-for="kind" data-title="Glances and apps" data-count="9" href="#app">Glances and apps</a></nav>
     <details class="menu">
       <summary><span class="menu-now">Jump to</span></summary>
       <div class="menu-list"></div>
@@ -215,7 +215,7 @@
   <p class="told" role="status" aria-live="polite"></p>
 </div>
 <div id="families" class="view">
-  <p class="showing"><strong>36 faces and apps, by family.</strong> The newest family first.</p>
+  <p class="showing"><strong>37 faces and apps, by family.</strong> The newest family first.</p>
   <section id="family-terrain" class="card featured">
     <p class="when">Newest · December 2026</p>
     <h2>Terrain</h2>
@@ -554,7 +554,7 @@
     </ul>
   </section>
   <section id="family-jobs" class="card">
-    <p class="when">November 2026</p>
+    <p class="when">November to December 2026</p>
     <h2>Made for one job</h2>
     <p class="sub">A glance, an app or a face that does one thing well: the battery, a count, a sauna, a stretch, the room's noise, the bees, a baby's feeds.</p>
     <ul>
@@ -626,12 +626,20 @@
           <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
         </a>
       </li>
+      <li id="face-burp" data-face="burp">
+        <a href="https://apps.garmin.com/apps/4fedc452-8f12-4e23-8e71-488ebfd43fcd">
+          <img src="img/burp-cover.jpg" alt="" width="500" height="500" loading="lazy">
+          <h3 class="name">Burp</h3>
+          <p>A feed timer that cues the burp. Tap L or R to time a breastfeed, or Bottle for a bottle; double-tap above the letters to burp her…</p>
+          <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
     </ul>
   </section>
-  <p class="end">That's all 36.</p>
+  <p class="end">That's all 37.</p>
 </div>
 <div id="kind" class="view">
-  <p class="showing"><strong>The same 36, by kind.</strong> Pro faces, watch faces, then glances and apps; the newest first in each.</p>
+  <p class="showing"><strong>The same 37, by kind.</strong> Pro faces, watch faces, then glances and apps; the newest first in each.</p>
   <section id="pro" class="card">
     <h2>Pro faces</h2>
     <p class="sub">Neon with your day on it: six readings you choose, in tube. $2.99 each, once.</p>
@@ -928,7 +936,15 @@
   <section id="app" class="card">
     <h2>Glances and apps</h2>
     <p class="sub">Free, with no ads and nothing collected.</p>
-    <ul>
+    <ul class="three">
+      <li data-face="burp">
+        <a href="https://apps.garmin.com/apps/4fedc452-8f12-4e23-8e71-488ebfd43fcd">
+          <img src="img/burp-cover.jpg" alt="" width="500" height="500" loading="lazy">
+          <h3 class="name">Burp</h3>
+          <p>A feed timer that cues the burp. Tap L or R to time a breastfeed, or Bottle for a bottle; double-tap above the letters to burp her…</p>
+          <span class="go">In the Connect IQ store <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
       <li data-face="chargelog">
         <a href="https://apps.garmin.com/apps/ad9b2bae-dcae-4f47-b92f-709d309ebe91">
           <img class="logo" src="img/chargelog-cover.jpg" alt="" width="500" height="500" loading="lazy">
@@ -1007,7 +1023,7 @@
       </li>
     </ul>
   </section>
-  <p class="end">That's all 36.</p>
+  <p class="end">That's all 37.</p>
 </div>
 <p class="apart"><span>Not out yet</span></p>
 <section id="soon" class="card">
