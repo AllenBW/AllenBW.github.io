@@ -23,14 +23,6 @@
     {
      "label": "Source",
      "href": "https://github.com/AllenBW/garmin-widgets"
-    },
-    {
-     "label": "Every app on the Connect IQ Store",
-     "href": "https://apps.garmin.com/developer/e8822d4a-9ba4-4a24-bc1a-c993a167ee4c/apps"
-    },
-    {
-     "label": "Today, the face I wear",
-     "href": "https://apps.garmin.com/apps/b954d6a3-123c-4d78-ac5b-f61db6fe90d9"
     }
    ],
    "img": "garmin-widgets-faces",
@@ -46,7 +38,7 @@
      "href": "https://github.com/AllenBW/artisan-touch"
     },
     {
-     "label": "Artisan, the software it builds on",
+     "label": "Artisan, which it builds on",
      "href": "https://github.com/artisan-roaster-scope/artisan"
     }
    ],
@@ -59,19 +51,11 @@
    "want": "I wanted to see what a fast charge does from plug-in to unplug, beyond the percentage.",
    "links": [
     {
-     "label": "Open beta on Google Play",
-     "href": "https://play.google.com/store/apps/details?id=org.chargelog"
-    },
-    {
-     "label": "Garmin app on the Connect IQ Store",
-     "href": "https://apps.garmin.com/apps/ad9b2bae-dcae-4f47-b92f-709d309ebe91"
-    },
-    {
      "label": "chargelog.org",
      "href": "https://chargelog.org"
     },
     {
-     "label": "Recording engine (open source)",
+     "label": "Recording engine, open source",
      "href": "https://github.com/AllenBW/chargelog-recorder"
     }
    ],
@@ -104,7 +88,9 @@
      "label": "Source",
      "href": "https://github.com/AllenBW/agentic-workflow-toolkit"
     }
-   ]
+   ],
+   "img": "agentic-status-bar",
+   "alt": "The status bar in a terminal: the model, the branch and the context used, the session and weekly limits as bars, and the cost so far."
   },
   {
    "key": "gitops-lab",
@@ -115,7 +101,9 @@
      "label": "Source",
      "href": "https://github.com/AllenBW/gitops-lab"
     }
-   ]
+   ],
+   "img": "gitops-lab-pipeline",
+   "alt": "The pipeline from its README: a pull request passes the CI gates, a merge builds and pushes an image and opens a pull request bumping dev, and Argo CD in the cluster syncs dev automatically while prod waits for a manual sync."
   },
   {
    "key": "bee-hut",
@@ -139,22 +127,28 @@
      "label": "Source",
      "href": "https://github.com/AllenBW/parts-as-code"
     }
-   ]
+   ],
+   "img": "parts-as-code-parts",
+   "alt": "The moss pole's eight printed parts, each drawn in its print orientation with its size and volume: the cage, rings, cap, spike, tube, lid and a test coupon."
   }
  ],
  "earlier": {
-  "intro": "Earlier: 1,390 merged pull requests to ManageIQ, Red Hat Insights and PatternFly.",
-  "links": [
+  "title": "Earlier",
+  "intro": "1,390 merged pull requests to ManageIQ, Red Hat Insights and PatternFly.",
+  "figures": [
    {
-    "label": "ManageIQ, 431",
-    "href": "https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AAllenBW+org%3AManageIQ"
-   },
-   {
-    "label": "Red Hat Insights, 929",
+    "n": "929",
+    "label": "Red Hat Insights",
     "href": "https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AAllenBW+org%3ARedHatInsights"
    },
    {
-    "label": "PatternFly, 30",
+    "n": "431",
+    "label": "ManageIQ",
+    "href": "https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AAllenBW+org%3AManageIQ"
+   },
+   {
+    "n": "30",
+    "label": "PatternFly",
     "href": "https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AAllenBW+org%3Apatternfly"
    }
   ]

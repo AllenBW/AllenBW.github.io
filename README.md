@@ -6,7 +6,9 @@ first. Everything else, software and physical, is at
 
 `site.json` is the page's words and links (each project's line is its own from
 allenmanzanowight.com); `python3 -I build.py` makes `index.html` from it with
-nothing but Python's standard library. GitHub Pages serves `main` as it is.
+nothing but Python's standard library. GitHub Pages serves `main` as it is. Each card has a picture in
+`img/`, 960 x 600, from the project's own repository or page, which opens its
+repository; a card has two links at most.
 
 The watch faces' site was this whole host until 2026-12-09. It is now
 <https://allenbw.github.io/garmin/>, from the repo `AllenBW/garmin`, and every
