@@ -29,6 +29,9 @@
   .grid { display: grid; gap: 20px; margin-top: 40px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); align-items: start; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
   .card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: #000; }
+  .shot { display: block; }
+  .shot:hover img { opacity: 0.88; }
+  .shot:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
   .words { padding: 18px 20px 20px; }
   .card h2 { margin: 0 0 8px; font-size: 21px; }
   .card p { margin: 0; color: var(--text); }
@@ -47,7 +50,7 @@
   </header>
   <div class="grid">
     <article class="card" id="garmin">
-      <img src="img/garmin-widgets-faces.jpg" alt="Six Garmin watch faces in two rows. Neon Sign: 9 over 18 in glowing pink and turquoise tube, TUE 24 beside it in amber. Neon Edge: the same time in dark numerals with only their edges lit. Neon Noir: an analog dial with looped neon hands at 9:19. Orb: rows of coloured numbers printed round a globe, 09:20 across the middle. Clack: a split-flap clock reading 9 20. Today: sunset at 18:00, the date, 09:21 in large digits, heart rate 80, 54°F outside, 0.0 miles and a full moon." width="720" height="450" loading="lazy">
+      <a class="shot" href="https://github.com/AllenBW/garmin-widgets"><img src="img/garmin-widgets-faces.jpg" alt="Watch faces for Garmin on GitHub. Six Garmin watch faces in two rows. Neon Sign: 9 over 18 in glowing pink and turquoise tube, TUE 24 beside it in amber. Neon Edge: the same time in dark numerals with only their edges lit. Neon Noir: an analog dial with looped neon hands at 9:19. Orb: rows of coloured numbers printed round a globe, 09:20 across the middle. Clack: a split-flap clock reading 9 20. Today: sunset at 18:00, the date, 09:21 in large digits, heart rate 80, 54°F outside, 0.0 miles and a full moon." width="720" height="450" loading="lazy"></a>
       <div class="words">
         <h2>Watch faces for Garmin</h2>
         <p>I wanted a watch face that shows the few things I check all day, the next sunset, the weather outside, whether the bees are flying, and nothing else.</p>
@@ -55,7 +58,7 @@
       </div>
     </article>
     <article class="card" id="artisan-touch">
-      <img src="img/artisan-touch-roast.jpg" alt="Artisan Touch during a simulated roast: element buttons and the large DROP button along the top, the roast level badge (City) with the countdown to City+, the guide with the drop window, and fan and drum controls on the right" width="720" height="450" loading="lazy">
+      <a class="shot" href="https://github.com/AllenBW/artisan-touch"><img src="img/artisan-touch-roast.jpg" alt="Artisan Touch on GitHub. Artisan Touch during a simulated roast: element buttons and the large DROP button along the top, the roast level badge (City) with the countdown to City+, the guide with the drop window, and fan and drum controls on the right" width="720" height="450" loading="lazy"></a>
       <div class="words">
         <h2>Artisan Touch</h2>
         <p>I wanted to run my coffee roaster from a touch screen, with a guide that reads the roast as it happens.</p>
@@ -63,7 +66,7 @@
       </div>
     </article>
     <article class="card" id="chargelog">
-      <img src="img/chargelog-session.jpg" alt="ChargeLog on a foldable phone: a list of charging sessions beside one session&#x27;s power curve, shaded by phase, with its numbers below." width="720" height="450" loading="lazy">
+      <a class="shot" href="https://github.com/AllenBW/chargelog-recorder"><img src="img/chargelog-session.jpg" alt="ChargeLog on GitHub. ChargeLog on a foldable phone: a list of charging sessions beside one session&#x27;s power curve, shaded by phase, with its numbers below." width="720" height="450" loading="lazy"></a>
       <div class="words">
         <h2>ChargeLog</h2>
         <p>I wanted to see what a fast charge does from plug-in to unplug, beyond the percentage.</p>
@@ -71,7 +74,7 @@
       </div>
     </article>
     <article class="card" id="tab-guard">
-      <img src="img/tab-guard-window.jpg" alt="Tab Guard&#x27;s window in dark mode. The headline says Firefox is using 7.0 GB with 15 tab processes, everything within the limits. A table lists each process by memory, growth, CPU and running time, with Spare and Close buttons on the tab rows." width="720" height="450" loading="lazy">
+      <a class="shot" href="https://github.com/AllenBW/tab-guard"><img src="img/tab-guard-window.jpg" alt="Tab Guard on GitHub. Tab Guard&#x27;s window in dark mode. The headline says Firefox is using 7.0 GB with 15 tab processes, everything within the limits. A table lists each process by memory, growth, CPU and running time, with Spare and Close buttons on the tab rows." width="720" height="450" loading="lazy"></a>
       <div class="words">
         <h2>Tab Guard</h2>
         <p>One browser tab could quietly take gigabytes and slow the whole Mac, and the only fix was to hunt it down by hand, every time.</p>
@@ -95,7 +98,7 @@
       </div>
     </article>
     <article class="card" id="bee-hut">
-      <img src="img/bee-hut-plan.jpg" alt="Plan drawing of the bee hut: benches on three sides of a central aisle, hive modules behind them that slide out onto an apron, and the door and landing at the front." width="720" height="450" loading="lazy">
+      <a class="shot" href="https://github.com/AllenBW/bee-hut-public"><img src="img/bee-hut-plan.jpg" alt="Bee hut on GitHub. Plan drawing of the bee hut: benches on three sides of a central aisle, hive modules behind them that slide out onto an apron, and the door and landing at the front." width="720" height="450" loading="lazy"></a>
       <div class="words">
         <h2>Bee hut</h2>
         <p>I wanted somewhere to sit and rest beside working hives, with only a screen between a guest and the bees.</p>

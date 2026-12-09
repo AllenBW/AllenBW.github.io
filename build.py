@@ -27,7 +27,12 @@ def e(s):
 def card(p):
     img = ""
     if p.get("img"):
-        img = (f'<img src="img/{e(p["img"])}.jpg" alt="{e(p["alt"])}" width="720" height="450" loading="lazy">')
+        # the picture opens the project's repository: its alt says so first, then what it shows
+        repos = [l["href"] for l in p["links"] if l["href"].startswith("https://github.com/AllenBW/")]
+        if len(repos) != 1:
+            raise SystemExit(f"build.py: {p['key']} has a picture and {len(repos)} repositories to send it to; give it one")
+        img = (f'<a class="shot" href="{e(repos[0])}"><img src="img/{e(p["img"])}.jpg" '
+               f'alt="{e(p["name"])} on GitHub. {e(p["alt"])}" width="720" height="450" loading="lazy"></a>')
     links = "".join(f'<li><a href="{e(l["href"])}">{e(l["label"])}</a></li>' for l in p["links"])
     return f"""
     <article class="card" id="{e(p["key"])}">
@@ -78,6 +83,9 @@ def page(s):
   .grid {{ display: grid; gap: 20px; margin-top: 40px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); align-items: start; }}
   .card {{ background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }}
   .card img {{ display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: #000; }}
+  .shot {{ display: block; }}
+  .shot:hover img {{ opacity: 0.88; }}
+  .shot:focus-visible {{ outline: 2px solid var(--link); outline-offset: -2px; }}
   .words {{ padding: 18px 20px 20px; }}
   .card h2 {{ margin: 0 0 8px; font-size: 21px; }}
   .card p {{ margin: 0; color: var(--text); }}
