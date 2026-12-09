@@ -1,0 +1,128 @@
+{
+ "title": "AllenBW",
+ "name": "Allen Manzano-Wight",
+ "intro": "What I make in the open, newest first. Everything else, software and physical, is at allenmanzanowight.com.",
+ "home": {
+  "label": "allenmanzanowight.com",
+  "href": "https://allenmanzanowight.com/"
+ },
+ "github": {
+  "label": "AllenBW on GitHub",
+  "href": "https://github.com/AllenBW"
+ },
+ "projects": [
+  {
+   "key": "garmin",
+   "name": "Watch faces for Garmin",
+   "want": "I wanted a watch face that shows the few things I check all day, the next sunset, the weather outside, whether the bees are flying, and nothing else.",
+   "links": [
+    {
+     "label": "Every face and app",
+     "href": "/garmin/"
+    },
+    {
+     "label": "Source",
+     "href": "https://github.com/AllenBW/garmin-widgets"
+    },
+    {
+     "label": "Every app on the Connect IQ Store",
+     "href": "https://apps.garmin.com/developer/e8822d4a-9ba4-4a24-bc1a-c993a167ee4c/apps"
+    },
+    {
+     "label": "Today, the face I wear",
+     "href": "https://apps.garmin.com/apps/b954d6a3-123c-4d78-ac5b-f61db6fe90d9"
+    }
+   ],
+   "img": "garmin-widgets-faces",
+   "alt": "Six Garmin watch faces in two rows. Neon Sign: 9 over 18 in glowing pink and turquoise tube, TUE 24 beside it in amber. Neon Edge: the same time in dark numerals with only their edges lit. Neon Noir: an analog dial with looped neon hands at 9:19. Orb: rows of coloured numbers printed round a globe, 09:20 across the middle. Clack: a split-flap clock reading 9 20. Today: sunset at 18:00, the date, 09:21 in large digits, heart rate 80, 54°F outside, 0.0 miles and a full moon."
+  },
+  {
+   "key": "chargelog",
+   "name": "ChargeLog",
+   "want": "I wanted to see what a fast charge does from plug-in to unplug, beyond the percentage.",
+   "links": [
+    {
+     "label": "Open beta on Google Play",
+     "href": "https://play.google.com/store/apps/details?id=org.chargelog"
+    },
+    {
+     "label": "Garmin app on the Connect IQ Store",
+     "href": "https://apps.garmin.com/apps/ad9b2bae-dcae-4f47-b92f-709d309ebe91"
+    },
+    {
+     "label": "chargelog.org",
+     "href": "https://chargelog.org"
+    },
+    {
+     "label": "Recording engine (open source)",
+     "href": "https://github.com/AllenBW/chargelog-recorder"
+    }
+   ],
+   "img": "chargelog-session",
+   "alt": "ChargeLog on a foldable phone: a list of charging sessions beside one session's power curve, shaded by phase, with its numbers below."
+  },
+  {
+   "key": "tab-guard",
+   "name": "Tab Guard",
+   "want": "One browser tab could quietly take gigabytes and slow the whole Mac, and the only fix was to hunt it down by hand, every time.",
+   "links": [
+    {
+     "label": "Tab Guard's page",
+     "href": "/tab-guard/"
+    },
+    {
+     "label": "Source",
+     "href": "https://github.com/AllenBW/tab-guard"
+    }
+   ],
+   "img": "tab-guard-window",
+   "alt": "Tab Guard's window in dark mode. The headline says Firefox is using 7.0 GB with 15 tab processes, everything within the limits. A table lists each process by memory, growth, CPU and running time, with Spare and Close buttons on the tab rows."
+  },
+  {
+   "key": "agentic-workflow-toolkit",
+   "name": "Agentic workflow toolkit",
+   "want": "When I hand work to a coding agent, a lot happens that I can't see, and I can only steer what I can see.",
+   "links": [
+    {
+     "label": "Source",
+     "href": "https://github.com/AllenBW/agentic-workflow-toolkit"
+    }
+   ]
+  },
+  {
+   "key": "gitops-lab",
+   "name": "gitops-lab",
+   "want": "I hadn't run Kubernetes or GitOps myself, so I'm building a small pipeline on a home cluster to learn them.",
+   "links": [
+    {
+     "label": "Source",
+     "href": "https://github.com/AllenBW/gitops-lab"
+    }
+   ]
+  },
+  {
+   "key": "bee-hut",
+   "name": "Bee hut",
+   "want": "I wanted somewhere to sit and rest beside working hives, with only a screen between a guest and the bees.",
+   "links": [
+    {
+     "label": "Drawings",
+     "href": "https://github.com/AllenBW/bee-hut-public"
+    }
+   ],
+   "img": "bee-hut-plan",
+   "alt": "Plan drawing of the bee hut: benches on three sides of a central aisle, hive modules behind them that slide out onto an apron, and the door and landing at the front."
+  },
+  {
+   "key": "parts-as-code",
+   "name": "parts-as-code",
+   "want": "A render can look perfect while a bolt hole is secretly a blind pocket, so I wanted every part checked inside before it prints.",
+   "links": [
+    {
+     "label": "Source",
+     "href": "https://github.com/AllenBW/parts-as-code"
+    }
+   ]
+  }
+ ]
+}

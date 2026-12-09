@@ -1,9 +1,15 @@
 # allenbw.github.io
 
-The site at <https://allenbw.github.io/>: AllenBW's watch faces and apps for Garmin watches, side
-by side.
+Allen Manzano-Wight's homepage on GitHub: what he makes in the open, newest
+first. Everything else, software and physical, is at
+<https://allenmanzanowight.com>.
 
-Every file here is generated from the store listings and replaced whole each
-time the site is updated, so a change made in this repository is lost. The
-source of the free faces is <https://github.com/AllenBW/garmin-widgets>; write to bluffworksllc@gmail.com about anything
-on the page.
+`site.json` is the page's words and links (each project's line is its own from
+allenmanzanowight.com); `python3 -I build.py` makes `index.html` from it with
+nothing but Python's standard library. GitHub Pages serves `main` as it is.
+
+The watch faces' site was this whole host until 2026-12-09. It is now
+<https://allenbw.github.io/garmin/>, from the repo `AllenBW/garmin`, and every
+address it had here still lands: `/soon`, `/random`, `/neon` and the rest go on
+to the same page under `/garmin/`, and a link to a place on the old page
+(`/#face-sign`) is sent on by this page.
