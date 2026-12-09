@@ -69,6 +69,10 @@ def page(s):
 <meta name="description" content="{e(s["intro"])}">
 <link rel="canonical" href="{URL}">
 <meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="{URL}icon-512.png">
 <script>
   // a link to a place on the faces' page, from when it was this whole host, goes on to it there
   (function () {{

@@ -15,3 +15,6 @@ The watch faces' site was this whole host until 2026-12-09. It is now
 address it had here still lands: `/soon`, `/random`, `/neon` and the rest go on
 to the same page under `/garmin/`, and a link to a place on the old page
 (`/#face-sign`) is sent on by this page.
+
+The icons (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`,
+`icon-512.png`) are allenmanzanowight.com's own, from personal-site's `public/`.
