@@ -37,6 +37,23 @@
    "alt": "Six Garmin watch faces in two rows. Neon Sign: 9 over 18 in glowing pink and turquoise tube, TUE 24 beside it in amber. Neon Edge: the same time in dark numerals with only their edges lit. Neon Noir: an analog dial with looped neon hands at 9:19. Orb: rows of coloured numbers printed round a globe, 09:20 across the middle. Clack: a split-flap clock reading 9 20. Today: sunset at 18:00, the date, 09:21 in large digits, heart rate 80, 54°F outside, 0.0 miles and a full moon."
   },
   {
+   "key": "artisan-touch",
+   "name": "Artisan Touch",
+   "want": "I wanted to run my coffee roaster from a touch screen, with a guide that reads the roast as it happens.",
+   "links": [
+    {
+     "label": "Source",
+     "href": "https://github.com/AllenBW/artisan-touch"
+    },
+    {
+     "label": "Artisan, the software it builds on",
+     "href": "https://github.com/artisan-roaster-scope/artisan"
+    }
+   ],
+   "img": "artisan-touch-roast",
+   "alt": "Artisan Touch during a simulated roast: element buttons and the large DROP button along the top, the roast level badge (City) with the countdown to City+, the guide with the drop window, and fan and drum controls on the right"
+  },
+  {
    "key": "chargelog",
    "name": "ChargeLog",
    "want": "I wanted to see what a fast charge does from plug-in to unplug, beyond the percentage.",
@@ -124,5 +141,22 @@
     }
    ]
   }
- ]
+ ],
+ "earlier": {
+  "intro": "Earlier: 1,390 merged pull requests to ManageIQ, Red Hat Insights and PatternFly.",
+  "links": [
+   {
+    "label": "ManageIQ, 431",
+    "href": "https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AAllenBW+org%3AManageIQ"
+   },
+   {
+    "label": "Red Hat Insights, 929",
+    "href": "https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AAllenBW+org%3ARedHatInsights"
+   },
+   {
+    "label": "PatternFly, 30",
+    "href": "https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3AAllenBW+org%3Apatternfly"
+   }
+  ]
+ }
 }

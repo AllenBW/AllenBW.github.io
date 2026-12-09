@@ -42,6 +42,10 @@ def card(p):
 
 def page(s):
     cards = "".join(card(p) for p in s["projects"])
+    earlier = ""
+    if s.get("earlier"):          # the open-source work before these: merged pull requests upstream, counted on GitHub
+        ln = "".join(f'<li><a href="{e(l["href"])}">{e(l["label"])}</a></li>' for l in s["earlier"]["links"])
+        earlier = f'<section class="earlier"><p>{e(s["earlier"]["intro"])}</p><ul class="links">{ln}</ul></section>' 
     intro = e(s["intro"]).replace(e(s["home"]["label"]), f'<a href="{e(s["home"]["href"])}">{e(s["home"]["label"])}</a>')
     return f"""<!doctype html>
 <html lang="en">
@@ -78,6 +82,8 @@ def page(s):
   .card h2 {{ margin: 0 0 8px; font-size: 21px; }}
   .card p {{ margin: 0; color: var(--text); }}
   .links {{ list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 15px; }}
+  .earlier {{ margin-top: 40px; }}
+  .earlier p {{ margin: 0; }}
   footer {{ margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--dim); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 20px; }}
 </style>
 </head>
@@ -90,6 +96,7 @@ def page(s):
   </header>
   <div class="grid">{cards}
   </div>
+  {earlier}
   <footer>
     <a href="{e(s["github"]["href"])}">{e(s["github"]["label"])}</a>
     <a href="{e(s["home"]["href"])}">{e(s["home"]["label"])}</a>
