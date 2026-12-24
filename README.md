@@ -19,5 +19,5 @@ to the same page under `/garmin/`, and a link to a place on the old page
 The icons (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`,
 `icon-512.png`) are allenmanzanowight.com's own, from personal-site's `public/`.
 
-`usually/privacy/` is the privacy policy of Usually, a watch app and an Android app:
-a finished page, not made by `build.py`.
+`usually/` is the page of Usually, a watch app and an Android app, and `usually/privacy/`
+its privacy policy: finished pages with their pictures in `usually/img/`, not made by `build.py`.

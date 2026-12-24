@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usually: your readings against your own usual</title>
+<meta name="description" content="Stress, Body Battery, heart rate and more, against yesterday and against what is usual for you. A free Garmin watch app and an Android app that keeps your days on your own phone.">
+<meta property="og:title" content="Usually">
+<meta property="og:description" content="Your readings against your own usual. On your Garmin watch and your own phone, and nowhere else.">
+<meta property="og:image" content="https://allenbw.github.io/usually/img/watch.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icon.png">
+<style>
+  :root { --teal: #3ED6B5; --card: #15171a; --dim: #9aa0a6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #000; color: #d6d8db; font: 17px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main, header, footer { max-width: 66rem; margin: 0 auto; padding: 0 1.25rem; }
+  a { color: var(--teal); }
+  h1, h2, h3 { color: #fff; line-height: 1.2; margin: 0; }
+  h1 { font-size: clamp(2rem, 5.2vw, 3.3rem); letter-spacing: -0.01em; max-width: 14em; }
+  h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); }
+  h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+  p { margin: 0.9rem 0 0; max-width: 38em; }
+  .mark { color: var(--teal); font: bold 0.85rem Georgia, "Times New Roman", serif; letter-spacing: 0.22em; }
+  .u { color: var(--teal); font-family: Georgia, "Times New Roman", serif; font-weight: bold; }
+  header { padding-top: 2.2rem; padding-bottom: 1rem; }
+  header .lead { font-size: 1.2rem; color: #e8eaed; }
+  .stores { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.6rem; }
+  .store { border: 1px solid #2c3035; border-radius: 12px; padding: 0.6rem 1rem; color: #fff; line-height: 1.3; }
+  .store { font-weight: 600; }
+  .store small { display: block; color: var(--dim); font-size: 0.8rem; font-weight: 400; }
+  .store small:first-child { color: var(--teal); letter-spacing: 0.04em; }
+  .works { color: var(--dim); }
+  strong { color: #fff; }
+  .top { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: center; }
+  .hero { display: block; width: 100%; height: auto; }
+  section { padding: 3.4rem 0 0; }
+  .kicker { color: var(--teal); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  blockquote { margin: 3rem 0 0; padding: 0 0 0 1.1rem; border-left: 3px solid var(--teal); color: #fff; font-size: clamp(1.15rem, 2.6vw, 1.45rem); line-height: 1.4; max-width: 30em; }
+  blockquote footer { padding: 0; margin-top: 0.5rem; color: var(--dim); font-size: 0.95rem; }
+  .watches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.6rem; }
+  .watches img { width: 100%; height: auto; border-radius: 14px; display: block; }
+  .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.6rem; }
+  .phones img { width: 100%; height: auto; border-radius: 16px; border: 1px solid #23262a; display: block; }
+  .wide { display: block; width: 100%; max-width: 46rem; height: auto; border-radius: 16px; border: 1px solid #23262a; margin-top: 1rem; }
+  figure { margin: 0; }
+  figcaption { color: var(--dim); font-size: 0.9rem; margin-top: 0.5rem; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.6rem; }
+  .box { background: var(--card); border-radius: 16px; padding: 1.3rem 1.4rem; }
+  .box ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+  .box li { margin-top: 0.25rem; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.6rem; }
+  .small { color: var(--dim); font-size: 0.9rem; }
+  .widgets { display: grid; grid-template-columns: 1.45fr 0.75fr 1.45fr; gap: 1rem; margin-top: 1.6rem; align-items: start; }
+  .widgets img { width: 100%; height: auto; border-radius: 16px; display: block; }
+  .dots { display: flex; flex-wrap: wrap; gap: 0.9rem 1.3rem; margin-top: 1.1rem; padding: 0; list-style: none; color: var(--dim); font-size: 0.9rem; }
+  .dots li { display: flex; align-items: center; gap: 0.45rem; }
+  .dots i { width: 1.15rem; height: 1.15rem; border-radius: 50%; display: inline-block; }
+  footer { padding-top: 3.5rem; padding-bottom: 3rem; color: var(--dim); font-size: 0.9rem; }
+  footer p { max-width: 46em; }
+  @media (max-width: 760px) {
+    .watches { grid-template-columns: 1fr 1fr; }
+    .widgets { grid-template-columns: 1fr 1fr; }
+    .widgets figure:first-child { grid-column: 1 / -1; }
+    .phones { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.4rem; }
+    .phones figure { scroll-snap-align: start; }
+    .two, .facts, .top { grid-template-columns: 1fr; }
+    .top { gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+  <div>
+  <div class="mark">USUALLY</div>
+  <h1>Your readings against your own usual</h1>
+  <p class="lead">Stress, Body Battery, heart rate and more, held up against yesterday and against what is usual for you. On your Garmin watch and on your own phone, and nowhere else.</p>
+  <p class="works">Works with a <strong>Garmin watch</strong> through <strong>Garmin Connect</strong>, or with any watch, ring or app that writes to <strong>Health Connect</strong>.</p>
+  <div class="stores">
+    <div class="store"><small>Garmin watch app</small>Free<small>Coming to the Connect IQ Store</small></div>
+    <div class="store"><small>Android app</small>One-time purchase, no subscription<small>Free to install. Coming to Google Play</small></div>
+  </div>
+  </div>
+  <img class="hero" src="img/watch.jpg" width="720" height="720" alt="Usually on a Garmin watch: stress is 28, which is 10 below the usual and 10 below yesterday, with today's line drawn over the usual one.">
+</header>
+
+<main>
+<blockquote>I wanted to see how today compares with my usual, without handing my health to anyone.
+  <footer>Allen, who made it</footer>
+</blockquote>
+
+<section>
+  <div class="kicker">On your watch</div>
+  <h2>A card for each reading</h2>
+  <p>The reading large, then how it stands against this time yesterday and against your usual at this time of day. Green is a real change for the better, red for the worse, and grey a small one. An arc round the top shows how far from your usual you are, and which way.</p>
+  <p><strong>Free</strong>, with no ads, and whole by itself: the watch app needs no phone and no account.</p>
+  <div class="watches">
+    <figure><img src="img/watch-key.jpg" width="600" height="600" loading="lazy" alt="A heart rate card with each part named: how far from your usual, the reading now, today drawn over your usual, and the change against your usual and against yesterday."><figcaption>What a card says.</figcaption></figure>
+    <figure><img src="img/watch-cards.gif" width="500" height="500" loading="lazy" alt="Cards for heart rate, overnight charge, stress, Body Battery and steps, one after another."><figcaption>Swipe, or tap a side.</figcaption></figure>
+    <figure><img src="img/watch-board.jpg" width="600" height="600" loading="lazy" alt="The board: every reading on one watch screen, each against your usual and yesterday."><figcaption>Or all of them on one screen.</figcaption></figure>
+  </div>
+  <p>The colour that means <em>you, today</em> is yours to pick, in the watch's menu:</p>
+  <ul class="dots">
+    <li><i style="background:#3ED6B5"></i>Teal</li><li><i style="background:#00E5FF"></i>Cyan</li><li><i style="background:#4D7CFF"></i>Cobalt</li><li><i style="background:#6C9BD2"></i>Steel</li><li><i style="background:#9B6BFF"></i>Violet</li><li><i style="background:#FF3DB8"></i>Magenta</li><li><i style="background:#FFFFFF"></i>White</li>
+  </ul>
+  <p class="small">Body Battery, stress, heart rate, seven-day resting heart rate, last night's Body Battery charge, pulse ox, breaths and steps. For these round AMOLED watches: fēnix 8, 9 and E, epix (Gen 2) and epix Pro, Forerunner 170, 265, 570, 965 and 970, Venu 3 and 4, vívoactive 6, MARQ (Gen 2 and 3), D2 Mach 1 and 2, Descent Mk3, Approach S70 and S72.</p>
+</section>
+
+<section>
+  <div class="kicker">On your phone</div>
+  <h2>The one thing worth knowing, said first</h2>
+  <p>The Android app keeps your days for good and opens on a sentence: a reading as it is now, then what is usual for you. Below it, every reading in one table, with today drawn over your usual. Tap a reading for its own page, or go back through your days in History.</p>
+  <div class="two">
+    <div class="box">
+      <h3>With a Garmin watch, through Garmin Connect</h3>
+      The free Usually watch app sends its readings to your phone through Garmin Connect, over the Bluetooth link your watch already uses. All eight readings: Body Battery, stress, heart rate, resting heart rate, last night's charge, pulse ox, breaths and steps.
+    </div>
+    <div class="box">
+      <h3>With anything on Health Connect</h3>
+      Another watch, a ring or an app: whatever writes heart rate, resting heart rate, pulse ox, breathing or steps to Health Connect on your phone, Usually can read, once you allow it. Health Connect has no Body Battery or stress.
+    </div>
+  </div>
+  <div class="phones">
+    <figure><img src="img/phone-first.png" width="720" height="1440" loading="lazy" alt="The first page: Body Battery recharged +51 overnight, usually +61, 10 below; then a table of eight readings against the usual and yesterday."><figcaption>The first page.</figcaption></figure>
+    <figure><img src="img/phone-reading.png" width="720" height="1440" loading="lazy" alt="Heart rate's own page: 79 bpm, 8 above the usual, with today's chart over the usual and the same hour on each of the last days."><figcaption>A reading's own page.</figcaption></figure>
+    <figure><img src="img/phone-history.png" width="720" height="1440" loading="lazy" alt="History: stress over the last four weeks and a calendar with better and worse days shaded."><figcaption>History.</figcaption></figure>
+    <figure><img src="img/phone-day.png" width="720" height="1440" loading="lazy" alt="One day in History, each reading against its usual, with room for a note."><figcaption>Any day, with a note of your own.</figcaption></figure>
+  </div>
+  <figure><img class="wide" src="img/fold-first.png" width="1384" height="1240" loading="lazy" alt="On an unfolded phone the message and its findings sit beside the table of readings."><figcaption>On a fold opened or a tablet, the message sits beside the table.</figcaption></figure>
+
+  <h3 style="margin-top:2.6rem">On your home screen, without opening anything</h3>
+  <p>A widget you can make any size. Small, it is one reading against your usual. Wide, it is the sentence. Taller, it draws today over your usual, in your colour, and adds what else stands out.</p>
+  <div class="widgets">
+    <figure><img src="img/widget-chart.png" width="1046" height="666" loading="lazy" alt="The widget four cells wide and two tall: Stress has averaged 36, 6 above your usual 30, with today's line drawn over the usual one and readings to 7:00 PM."><figcaption>Today over your usual.</figcaption></figure>
+    <figure><img src="img/widget-reading.png" width="542" height="352" loading="lazy" alt="The widget at its smallest: Stress, 36, 6 above usual."><figcaption>One reading.</figcaption></figure>
+    <figure><img src="img/widget-tall.png" width="1046" height="980" loading="lazy" alt="The widget three cells tall: the sentence, the chart, and two more findings about Body Battery and steps."><figcaption>With what else stands out.</figcaption></figure>
+  </div>
+
+  <div class="two">
+    <div class="box">
+      <h3>Free</h3>
+      <ul>
+        <li>The Garmin watch app, whole</li>
+        <li>The first page and each reading's page</li>
+        <li>The last eight days in History</li>
+        <li>Health Connect</li>
+        <li>The message put into words by Gemini Nano, on phones that have it</li>
+        <li>Your days as a CSV file, out and back in</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>One-time purchase, no subscription</h3>
+      <ul>
+        <li>Every day since you started, with charts of four weeks, three months and a year</li>
+        <li>Morning, midday, evening and weekly reports, at times you choose</li>
+        <li>Alerts on each reading, with quiet hours at night</li>
+        <li>A note of your own on any day</li>
+        <li>The home-screen widget, in any size, with its chart</li>
+        <li>The app and its widget in your colour: six more beside teal</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Gemini Nano, on your phone</div>
+  <h2>Put into words by a model that never leaves your phone</h2>
+  <p>On phones that have Gemini Nano, the model Google builds into the phone, Usually can have what it found put into a couple of plain sentences: the reading now, then what is <span class="u">Usually</span> so for you. The model runs on the phone itself. Nothing is sent anywhere, and the app still has no permission to use the internet.</p>
+  <div class="facts">
+    <div class="box"><h3>The arithmetic comes first</h3>Every finding is worked out by the app, in code. The model is handed those findings and asked only to word them.</div>
+    <div class="box"><h3>Every number is checked</h3>A number in its sentences must be one the app worked out, and a change must be the right way round. Words that fail are not shown: you get the plain sentences.</div>
+    <div class="box"><h3>No diagnosis, no advice</h3>Words that read as either are refused too. It is free, off until you turn it on, and marked wherever it has been used.</div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Private by design</div>
+  <h2>It cannot send your readings anywhere</h2>
+  <div class="facts">
+    <div class="box"><h3>No internet permission</h3>The phone app is not allowed to use the internet at all. Your readings leave only in a file you save yourself.</div>
+    <div class="box"><h3>Nothing to sign up for</h3>No account, no cloud, no ads, no analytics and no backup. We never receive your readings.</div>
+    <div class="box"><h3>It asks first</h3>Nothing is read or kept until you press Start, and Delete all erases every day, note and report on the phone.</div>
+  </div>
+  <p><a href="privacy/">Read the privacy policy</a>. This page sets no cookies and loads nothing from anyone else.</p>
+</section>
+
+<section>
+  <div class="kicker">How it works</div>
+  <h2>Your usual is yours</h2>
+  <p>Your usual is the average of your last seven days at the same time of day, and it takes three days to form. What counts as unusual is judged against how much that reading normally moves for you, not against anyone else's numbers.</p>
+</section>
+</main>
+
+<footer>
+  <p>Help: <a href="mailto:bluffworksllc@gmail.com">bluffworksllc@gmail.com</a> · <a href="privacy/">Privacy policy</a> · <a href="https://allenbw.github.io/garmin">More of what I make</a></p>
+  <p>Usually is for your information only. It is not a medical device and does not diagnose, treat, cure or prevent any condition. For medical advice, talk to a healthcare professional.</p>
+  <p>Garmin, Connect IQ and Body Battery are trademarks of Garmin Ltd. or its subsidiaries. Health Connect and Google Play are trademarks of Google LLC. The Usually apps are not made or endorsed by Garmin or Google.</p>
+  <p>Made with love in Virginia. © 2026 Bluffworks LLC</p>
+</footer>
+</body>
+</html>
