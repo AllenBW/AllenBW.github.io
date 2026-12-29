@@ -30,6 +30,8 @@
   .store { font-weight: 600; }
   .store small { display: block; color: var(--dim); font-size: 0.8rem; font-weight: 400; }
   .store small:first-child { color: var(--teal); letter-spacing: 0.04em; }
+  a.store { text-decoration: none; }
+  a.store small:last-child { color: var(--teal); text-decoration: underline; }
   .works { color: var(--dim); }
   strong { color: #fff; }
   .top { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: center; }
@@ -79,7 +81,7 @@
   <p class="works">Works with any watch, ring or app that writes to <strong>Health Connect</strong>, or with a <strong>Garmin watch</strong> through <strong>Garmin Connect</strong>.</p>
   <div class="stores">
     <div class="store"><small>Android app</small>One-time purchase, no subscription<small>Free to install. In beta: <a href="https://groups.google.com/g/chargelog-testers">join the testers</a></small></div>
-    <div class="store"><small>Garmin watch app</small>Free<small><a href="https://apps.garmin.com/apps/0d5835d3-8efb-4958-9e53-d93080d8d6f2">On the Connect IQ Store</a></small></div>
+    <a class="store" href="https://apps.garmin.com/apps/0d5835d3-8efb-4958-9e53-d93080d8d6f2"><small>Garmin watch app</small>Free<small>Get it on the Connect IQ Store</small></a>
   </div>
   </div>
   <img class="hero" src="img/phone-first.png" width="720" height="1440" alt="Usually on a phone: 9,106 steps so far, usually 7,247 at this time, 1,859 above; then heart rate, resting heart rate, pulse ox, breathing and steps, each drawn over its usual.">
